@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anirudh Anil — Liquid Glass Portfolio</title>
+  <meta name="description" content="Portfolio of Anirudh Anil, Computer Science student at Noorul Islam Center for Higher Education, based in Kozhikode, Kerala, India." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= DYNAMIC LIQUID AURORA BACKGROUND ================= -->
+  <div class="liquid-canvas" aria-hidden="true">
+    <div class="liquid-orb orb-1" data-parallax="0.03"></div>
+    <div class="liquid-orb orb-2" data-parallax="-0.025"></div>
+    <div class="liquid-orb orb-3" data-parallax="0.02"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- ================= FLOATING LIQUID GLASS NAVBAR ================= -->
+  <div class="nav-dock">
+    <header class="glass-nav" id="navbar">
+      <a href="#home" class="brand">
+        <span class="brand-name">Anirudh Anil</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Connect</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="glass-pill-btn" aria-label="Toggle light or dark theme" title="Switch theme">
+          Light
+        </button>
+        <button type="button" id="openResumeNav" class="glow-btn">
+          Resume
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <!-- Hanging Frosted Glass ID Card from Top Right -->
+      <aside class="hanging-id-wrapper" id="hangingId" aria-label="Developer ID Card">
+        <!-- Black Lanyard Strap ("Black valli") -->
+        <div class="lanyard-strap" aria-hidden="true"></div>
+
+        <!-- Realistic Metal Clasp -->
+        <div class="lanyard-clasp" aria-hidden="true">
+          <span class="clasp-ring"></span>
+          <span class="clasp-hook"></span>
+        </div>
+
+        <!-- Frosted Glass Badge Card -->
+        <div class="id-card" id="idCard">
+          <div class="id-grommet" aria-hidden="true"></div>
+
+          <div class="id-header-row">
+            <span class="id-badge-label">STUDENT ID</span>
+            <span class="id-dot"></span>
+          </div>
+
+          <div class="id-photo-wrap">
+            <img src="assets/anirudh.jpg" alt="Portrait of Anirudh Anil" class="id-photo" />
+          </div>
+
+          <p class="id-role-italic">Developer · BE CSE</p>
+          <h2 class="id-name-stacked">Anirudh Anil</h2>
+          <p class="id-college">Noorul Islam Center for Higher Education</p>
+
+          <div class="id-bottom-row">
+            <div class="id-bottom-pill">
+              <span class="id-code-tag">&lt;/&gt;</span>
+              <span>KOZHIKODE</span>
+            </div>
+            <span class="id-year-tag">2028</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="container hero-inner">
+        <div class="glass-badge reveal-up">
+          <span class="live-dot"></span>
+          <span>3rd Year Computer Science Student · Noorul Islam Center for Higher Education</span>
+        </div>
+
+        <h1 class="hero-title reveal-up delay-1">
+          <span class="hero-dynamic" id="heroRole" data-text="Computer Science Student">Computer Science Student</span>
+        </h1>
+
+        <p class="hero-subtitle reveal-up delay-2">
+          Computer Science undergraduate blending clean engineering fundamentals with expressive, modern interfaces.
+        </p>
+
+        <div class="hero-actions reveal-up delay-3">
+          <a href="#projects" class="glow-btn btn-lg">Explore Work</a>
+          <button type="button" id="openResumeHero" class="glass-pill-btn btn-lg">View Resume</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">About</span>
+          <h2>Background &amp; Education</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card tilt-card reveal-up">
+            <div class="card-shine"></div>
+            <h3>Who I Am</h3>
+            <p class="muted">
+              I'm <strong>Anirudh Anil</strong>, a Computer Science and Engineering student at <strong>Noorul Islam Centre for Higher Education</strong>, Kanyakumari, with a strong foundation in <strong>Java (OOP)</strong>, <strong>Computer Architecture</strong>, and <strong>Digital Design</strong>. Originally from Kozhikode, Kerala, I focus on developing efficient software solutions and applying core computational principles to technical projects.
+            </p>
+          </div>
+
+          <div class="glass-card tilt-card reveal-up delay-1">
+            <div class="card-shine"></div>
+            <h3>Academic Snapshot</h3>
+            <ul class="meta-list">
+              <li>
+                <span class="meta-key">Degree</span>
+                <span class="meta-val">B.E. Computer Science &amp; Engineering (2024 – 2028)</span>
+              </li>
+              <li>
+                <span class="meta-key">University</span>
+                <span class="meta-val">Noorul Islam Centre for Higher Education, Kanyakumari</span>
+              </li>
+              <li>
+                <span class="meta-key">Schooling</span>
+                <span class="meta-val">Devagiri CMI Public School, Calicut (2024)</span>
+              </li>
+              <li>
+                <span class="meta-key">Hometown</span>
+                <span class="meta-val">Kozhikode, Kerala 673008</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">Skills</span>
+          <h2>Tools &amp; Technologies</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card tilt-card reveal-up">
+            <div class="card-shine"></div>
+            <h3>Core CS &amp; Coding</h3>
+            <div class="glass-chips">
+              <span class="glass-chip">Java (OOP)</span>
+              <span class="glass-chip">Computer Architecture</span>
+              <span class="glass-chip">Digital Design</span>
+              <span class="glass-chip">Coding</span>
+              <span class="glass-chip">Vanilla JS</span>
+            </div>
+          </div>
+
+          <div class="glass-card tilt-card reveal-up delay-1">
+            <div class="card-shine"></div>
+            <h3>Web &amp; Tools</h3>
+            <div class="glass-chips">
+              <span class="glass-chip">HTML5</span>
+              <span class="glass-chip">CSS3</span>
+              <span class="glass-chip">Node.js</span>
+              <span class="glass-chip">MS Excel</span>
+              <span class="glass-chip">Git &amp; GitHub</span>
+            </div>
+          </div>
+
+          <div class="glass-card tilt-card reveal-up delay-2">
+            <div class="card-shine"></div>
+            <h3>Strengths &amp; Creative</h3>
+            <div class="glass-chips">
+              <span class="glass-chip">Research</span>
+              <span class="glass-chip">Documenting &amp; Reporting</span>
+              <span class="glass-chip">Photography</span>
+              <span class="glass-chip">Communication</span>
+              <span class="glass-chip">Adaptability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="projects-header reveal-up">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-tag">Projects</span>
+            <h2>Selected Work</h2>
+          </div>
+
+          <div class="glass-filter-bar" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="web">Web</button>
+            <button type="button" class="filter-pill" data-filter="systems">CS &amp; Systems</button>
+          </div>
+        </div>
+
+        <!-- TODO: Replace with your real projects -->
+        <div class="grid-3 projects-grid">
+          <article class="glass-card tilt-card project-card reveal-up" data-category="web">
+            <div class="card-shine"></div>
+            <div class="project-top">
+              <span class="glass-badge-sm">Web App</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>Absolute Padam</h3>
+            <p class="muted">
+              A zero-framework Vanilla JS and Node.js web app with async API integration for discovering movies, series, and anime with instant search and trailers.
+            </p>
+            <div class="glass-chips">
+              <span class="glass-chip-sm">Vanilla JS</span>
+              <span class="glass-chip-sm">Node.js</span>
+              <span class="glass-chip-sm">REST APIs</span>
+              <span class="glass-chip-sm">Vercel</span>
+            </div>
+            <div class="project-links">
+              <a href="https://absolute-padam.vercel.app" target="_blank" rel="noreferrer">Live Demo ↗</a>
+              <a href="https://github.com/anirudhanil19/absolute-padam" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="glass-card tilt-card project-card reveal-up delay-1" data-category="web">
+            <div class="card-shine"></div>
+            <div class="project-top">
+              <span class="glass-badge-sm">Front-End</span>
+              <span class="project-year">Soon</span>
+            </div>
+            <h3>Coming Soon</h3>
+            <p class="muted">
+              A new web application is currently in the works—focused on clean UI architecture and interactive features.
+            </p>
+            <div class="glass-chips">
+              <span class="glass-chip-sm">JavaScript</span>
+              <span class="glass-chip-sm">UI Motion</span>
+            </div>
+            <div class="project-links">
+              <span class="muted">In Development</span>
+            </div>
+          </article>
+
+          <article class="glass-card tilt-card project-card reveal-up delay-2" data-category="systems">
+            <div class="card-shine"></div>
+            <div class="project-top">
+              <span class="glass-badge-sm">CS &amp; Systems</span>
+              <span class="project-year">Soon</span>
+            </div>
+            <h3>Coming Soon</h3>
+            <p class="muted">
+              An upcoming computer science &amp; systems build exploring algorithms, data structures, and backend logic.
+            </p>
+            <div class="glass-chips">
+              <span class="glass-chip-sm">Python</span>
+              <span class="glass-chip-sm">C++</span>
+            </div>
+            <div class="project-links">
+              <span class="muted">In Development</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="glass-card contact-glass reveal-up">
+          <div class="card-shine"></div>
+          <span class="section-tag">Connect</span>
+          <h2>Let's Build Together</h2>
+          <p class="muted contact-desc">
+            Open to internships, student collaborations, and entry-level software opportunities.
+          </p>
+
+          <div class="contact-actions">
+            <a href="https://www.linkedin.com/in/anirudh-anil-052566332/" target="_blank" rel="noreferrer" class="glow-btn btn-lg">LinkedIn ↗</a>
+            <a href="https://github.com/anirudhanil19" target="_blank" rel="noreferrer" class="glass-pill-btn btn-lg">GitHub ↗</a>
+            <button type="button" id="openResumeContact" class="glass-pill-btn btn-lg">Resume</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Anirudh Anil</span>
+      <span><a href="mailto:anirudhanil2006@gmail.com">anirudhanil2006@gmail.com</a> · <a href="tel:+919048379220">+91 9048379220</a></span>
+    </div>
+  </footer>
+
+  <!-- ================= LIQUID GLASS RESUME MODAL ================= -->
+  <div class="modal-backdrop" id="resumeModal" aria-hidden="true">
+    <div class="glass-card modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Resume — Anirudh Anil</h3>
+        <button type="button" id="closeResumeModal" class="glass-pill-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="resume-preview-wrap">
+        <img src="assets/resume1.png" alt="Resume of Anirudh Anil" class="resume-preview-img" />
+      </div>
+      <div class="modal-actions">
+        <a href="resume1.pdf" download="Anirudh_Anil_Resume.pdf" class="glow-btn">
+          Download PDF ↓
+        </a>
+        <a href="resume1.pdf" target="_blank" rel="noreferrer" class="glass-pill-btn">
+          Open Full PDF ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 3-SECOND SVG REDIRECT SPLASH ================= -->
+  <div class="gh-splash" id="githubSplash" aria-hidden="true">
+    <div class="gh-splash-inner">
+      <img src="anirudh-code-matrix-fixed.svg" alt="Anirudh Anil Matrix" class="gh-splash-svg" id="ghSplashImg" />
+      <p class="gh-splash-status">
+        Redirecting to <span id="ghTargetLabel">GitHub</span><span id="ghCountdown">...</span>
+      </p>
+      <button type="button" id="ghCancelBtn" class="glass-pill-btn">Cancel</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

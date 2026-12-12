@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-label="Anirudh Anil animated neon purple GitHub matrix banner">
+<defs>
+ <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b84dff" stop-opacity="0"/><stop offset=".45" stop-color="#b84dff" stop-opacity=".85"/><stop offset="1" stop-color="#b84dff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#7e22ce" stop-opacity=".27"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3b0764" stroke-opacity=".14"/></pattern>
+ <clipPath id="frame"><rect width="1000" height="360" rx="18"/></clipPath>
+ <clipPath id="glitchSlice1"><rect x="200" y="168" width="600" height="18"><animate attributeName="y" values="168;185;174;196;168" dur="1.4s" repeatCount="indefinite"/></rect></clipPath>
+ <clipPath id="glitchSlice2"><rect x="200" y="232" width="600" height="10"><animate attributeName="y" values="232;240;228;236;232" dur="1.2s" repeatCount="indefinite"/></rect></clipPath>
+</defs>
+<g clip-path="url(#frame)"><rect width="1000" height="360" fill="url(#grid)"/><ellipse cx="500" cy="175" rx="420" ry="240" fill="url(#halo)"/>
+<g font-family="monospace" font-size="16" font-weight="600" fill="url(#fade)" opacity=".6">
+<text x="12" y="-430" opacity="0.64" letter-spacing="1" writing-mode="tb">&lt;10&gt;CBBA&gt;1&lt;&gt;{1}E001BB{}<animate attributeName="y" from="-430" to="410" dur="7.24s" begin="-12.82s" repeatCount="indefinite"/></text>
+<text x="33" y="-430" opacity="0.41" letter-spacing="1" writing-mode="tb">{EBF}C/0//A&gt;EDCAB/D11E1<animate attributeName="y" from="-430" to="410" dur="10.23s" begin="-10.5s" repeatCount="indefinite"/></text>
+<text x="54" y="-430" opacity="0.52" letter-spacing="1" writing-mode="tb">0&gt;F{1E1{C&lt;}D}B&gt;10&lt;B/C1B<animate attributeName="y" from="-430" to="410" dur="14.8s" begin="-9.92s" repeatCount="indefinite"/></text>
+<text x="75" y="-430" opacity="0.76" letter-spacing="1" writing-mode="tb">DADDB&lt;C&gt;&lt;&lt;1}&lt;A{&gt;BAFEC&lt;&gt;<animate attributeName="y" from="-430" to="410" dur="12.01s" begin="-5.05s" repeatCount="indefinite"/></text>
+<text x="96" y="-430" opacity="0.7" letter-spacing="1" writing-mode="tb">/0B0/DEC1B}&gt;DB&lt;FE&lt;FACAB<animate attributeName="y" from="-430" to="410" dur="13.7s" begin="-7.38s" repeatCount="indefinite"/></text>
+<text x="117" y="-430" opacity="0.83" letter-spacing="1" writing-mode="tb">E}EDBA{F1/01A&lt;A/&lt;E}1EE}<animate attributeName="y" from="-430" to="410" dur="15.97s" begin="-7.53s" repeatCount="indefinite"/></text>
+<text x="138" y="-430" opacity="0.63" letter-spacing="1" writing-mode="tb">0&lt;&gt;1&lt;{/C/&lt;D1CEAF0&gt;&gt;C{/A<animate attributeName="y" from="-430" to="410" dur="11.57s" begin="-14.3s" repeatCount="indefinite"/></text>
+<text x="159" y="-430" opacity="0.3" letter-spacing="1" writing-mode="tb">&lt;{}BAD/A{/{0}DF01D/CB0B<animate attributeName="y" from="-430" to="410" dur="14.9s" begin="-0.85s" repeatCount="indefinite"/></text>
+<text x="180" y="-430" opacity="0.47" letter-spacing="1" writing-mode="tb">F1/{/AA&lt;F{AC{}EB{/&gt;&gt;B&gt;C<animate attributeName="y" from="-430" to="410" dur="10.59s" begin="-5.25s" repeatCount="indefinite"/></text>
+<text x="201" y="-430" opacity="0.54" letter-spacing="1" writing-mode="tb">{F1BB1D0}{B}B01&gt;&lt;0B10D1<animate attributeName="y" from="-430" to="410" dur="11.63s" begin="-11.54s" repeatCount="indefinite"/></text>
+<text x="222" y="-430" opacity="0.29" letter-spacing="1" writing-mode="tb">{A&gt;}}FB/F/EB11&lt;EDEEF&gt;0&lt;<animate attributeName="y" from="-430" to="410" dur="12.88s" begin="-5.66s" repeatCount="indefinite"/></text>
+<text x="243" y="-430" opacity="0.81" letter-spacing="1" writing-mode="tb">&gt;D/1BBB{FAEACFB1F/{10&lt;{<animate attributeName="y" from="-430" to="410" dur="14.52s" begin="-0.5s" repeatCount="indefinite"/></text>
+<text x="264" y="-430" opacity="0.43" letter-spacing="1" writing-mode="tb">BAEFFBE0AE0EC//FCE&gt;&gt;/{&lt;<animate attributeName="y" from="-430" to="410" dur="13.47s" begin="-13.52s" repeatCount="indefinite"/></text>
+<text x="285" y="-430" opacity="0.59" letter-spacing="1" writing-mode="tb">0}&gt;{0&gt;D00}F{{A0{1A1}1&lt;B<animate attributeName="y" from="-430" to="410" dur="10.63s" begin="-0.93s" repeatCount="indefinite"/></text>
+<text x="306" y="-430" opacity="0.81" letter-spacing="1" writing-mode="tb">}}0}1E&lt;}}{DCB&lt;&gt;DBCEA&lt;&lt;C<animate attributeName="y" from="-430" to="410" dur="11.12s" begin="-1.14s" repeatCount="indefinite"/></text>
+<text x="327" y="-430" opacity="0.74" letter-spacing="1" writing-mode="tb">0F}}11{B{CAD1BDCAF{&gt;C}/<animate attributeName="y" from="-430" to="410" dur="12.89s" begin="-15.87s" repeatCount="indefinite"/></text>
+<text x="348" y="-430" opacity="0.31" letter-spacing="1" writing-mode="tb">C&lt;1AC11&gt;{ACC}B&gt;DB&lt;&lt;C{FC<animate attributeName="y" from="-430" to="410" dur="15.15s" begin="-2.46s" repeatCount="indefinite"/></text>
+<text x="369" y="-430" opacity="0.34" letter-spacing="1" writing-mode="tb">EC00D/A&lt;CA&gt;F{&gt;E{011&gt;A{0<animate attributeName="y" from="-430" to="410" dur="14.51s" begin="-6.68s" repeatCount="indefinite"/></text>
+<text x="390" y="-430" opacity="0.36" letter-spacing="1" writing-mode="tb">A0CD/0DB&lt;B&lt;1D/{E}&gt;ABA//<animate attributeName="y" from="-430" to="410" dur="8.59s" begin="-9.4s" repeatCount="indefinite"/></text>
+<text x="411" y="-430" opacity="0.49" letter-spacing="1" writing-mode="tb">D/E/&lt;&gt;/BCA/&gt;1E0FBBFDC/B<animate attributeName="y" from="-430" to="410" dur="9.01s" begin="-5.44s" repeatCount="indefinite"/></text>
+<text x="432" y="-430" opacity="0.84" letter-spacing="1" writing-mode="tb">C1/CD&lt;{E&lt;{D01CA}C01}ED&gt;<animate attributeName="y" from="-430" to="410" dur="14.08s" begin="-9.02s" repeatCount="indefinite"/></text>
+<text x="453" y="-430" opacity="0.32" letter-spacing="1" writing-mode="tb">1E}BC0&gt;E0{/{&lt;&gt;&gt;&gt;&lt;BDE1&lt;D<animate attributeName="y" from="-430" to="410" dur="12.61s" begin="-5.39s" repeatCount="indefinite"/></text>
+<text x="474" y="-430" opacity="0.38" letter-spacing="1" writing-mode="tb">C{C&lt;EDE&gt;C{ABE&lt;E&lt;&gt;A}}CE{<animate attributeName="y" from="-430" to="410" dur="14.5s" begin="-11.14s" repeatCount="indefinite"/></text>
+<text x="495" y="-430" opacity="0.7" letter-spacing="1" writing-mode="tb">/}}&lt;DFFF&lt;B{F//&gt;A&lt;1C{&lt;&lt;}<animate attributeName="y" from="-430" to="410" dur="10.02s" begin="-2.91s" repeatCount="indefinite"/></text>
+<text x="516" y="-430" opacity="0.25" letter-spacing="1" writing-mode="tb">&lt;CB/BA00BF}/1FE&lt;}B&gt;&gt;EFE<animate attributeName="y" from="-430" to="410" dur="9.2s" begin="-5.5s" repeatCount="indefinite"/></text>
+<text x="537" y="-430" opacity="0.52" letter-spacing="1" writing-mode="tb">//1/EBA/&gt;{F0{B1FA/F&lt;{{}<animate attributeName="y" from="-430" to="410" dur="9.86s" begin="-3.92s" repeatCount="indefinite"/></text>
+<text x="558" y="-430" opacity="0.45" letter-spacing="1" writing-mode="tb">&gt;{E{FA&gt;FFC/B&lt;C//{F&lt;BCF1<animate attributeName="y" from="-430" to="410" dur="13.42s" begin="-12.25s" repeatCount="indefinite"/></text>
+<text x="579" y="-430" opacity="0.78" letter-spacing="1" writing-mode="tb">{1AABE&gt;A&gt;B1EED{FE0BEE/}<animate attributeName="y" from="-430" to="410" dur="15.51s" begin="-15.69s" repeatCount="indefinite"/></text>
+<text x="600" y="-430" opacity="0.49" letter-spacing="1" writing-mode="tb">}EF0DC/EE{&gt;&gt;{/}BFBCEF0E<animate attributeName="y" from="-430" to="410" dur="10.03s" begin="-5.13s" repeatCount="indefinite"/></text>
+<text x="621" y="-430" opacity="0.48" letter-spacing="1" writing-mode="tb">AFA}{0E}}&lt;01&lt;EAFA0CEDBF<animate attributeName="y" from="-430" to="410" dur="9.94s" begin="-3.82s" repeatCount="indefinite"/></text>
+<text x="642" y="-430" opacity="0.32" letter-spacing="1" writing-mode="tb">/EC1F0&gt;{0DB&lt;1/&lt;0/0BB0}A<animate attributeName="y" from="-430" to="410" dur="9.15s" begin="-8.42s" repeatCount="indefinite"/></text>
+<text x="663" y="-430" opacity="0.61" letter-spacing="1" writing-mode="tb">BF&gt;C/DA}}&gt;&gt;1/AC1}0C}&lt;EE<animate attributeName="y" from="-430" to="410" dur="15.47s" begin="-12.83s" repeatCount="indefinite"/></text>
+<text x="684" y="-430" opacity="0.54" letter-spacing="1" writing-mode="tb">&lt;B1&gt;/C&lt;}/1/}/0D{E&lt;D1{&lt;D<animate attributeName="y" from="-430" to="410" dur="7.11s" begin="-9.28s" repeatCount="indefinite"/></text>
+<text x="705" y="-430" opacity="0.3" letter-spacing="1" writing-mode="tb">ED&lt;F&gt;AEA&gt;{&lt;C}/{/FFE&gt;}CD<animate attributeName="y" from="-430" to="410" dur="14.67s" begin="-2.71s" repeatCount="indefinite"/></text>
+<text x="726" y="-430" opacity="0.36" letter-spacing="1" writing-mode="tb">FB/F}}&lt;ED0FDAFBD/CDC}&gt;C<animate attributeName="y" from="-430" to="410" dur="12.0s" begin="-7.73s" repeatCount="indefinite"/></text>
+<text x="747" y="-430" opacity="0.57" letter-spacing="1" writing-mode="tb">B&gt;EF{/B&gt;F&lt;&gt;FF/01CBE&gt;BC&lt;<animate attributeName="y" from="-430" to="410" dur="12.23s" begin="-8.43s" repeatCount="indefinite"/></text>
+<text x="768" y="-430" opacity="0.6" letter-spacing="1" writing-mode="tb">E&gt;{DD&gt;FCCCB1&gt;BD1&gt;{/&gt;ABB<animate attributeName="y" from="-430" to="410" dur="13.65s" begin="-11.58s" repeatCount="indefinite"/></text>
+<text x="789" y="-430" opacity="0.77" letter-spacing="1" writing-mode="tb">/{}C1BCBDAC0&gt;{AC00{C&gt;A&lt;<animate attributeName="y" from="-430" to="410" dur="14.82s" begin="-8.15s" repeatCount="indefinite"/></text>
+<text x="810" y="-430" opacity="0.4" letter-spacing="1" writing-mode="tb">}CFFFDA0CF11EF1}&lt;&lt;0AA/}<animate attributeName="y" from="-430" to="410" dur="15.54s" begin="-14.64s" repeatCount="indefinite"/></text>
+<text x="831" y="-430" opacity="0.38" letter-spacing="1" writing-mode="tb">{/E}}/}B/{EFFC}EC}}0}&gt;1<animate attributeName="y" from="-430" to="410" dur="15.53s" begin="-12.68s" repeatCount="indefinite"/></text>
+<text x="852" y="-430" opacity="0.72" letter-spacing="1" writing-mode="tb">&lt;1ABA{1A0EF&gt;}FC0BC&gt;C&gt;F1<animate attributeName="y" from="-430" to="410" dur="13.19s" begin="-1.22s" repeatCount="indefinite"/></text>
+<text x="873" y="-430" opacity="0.67" letter-spacing="1" writing-mode="tb">&lt;}&lt;/BE1{B&lt;ACA10A/C}&gt;}CF<animate attributeName="y" from="-430" to="410" dur="8.12s" begin="-4.98s" repeatCount="indefinite"/></text>
+<text x="894" y="-430" opacity="0.36" letter-spacing="1" writing-mode="tb">C{{FF1}0E&gt;D}C01B&lt;}}0/&lt;C<animate attributeName="y" from="-430" to="410" dur="12.19s" begin="-3.79s" repeatCount="indefinite"/></text>
+<text x="915" y="-430" opacity="0.71" letter-spacing="1" writing-mode="tb">{&lt;FCA}E&lt;F1FDEDD&lt;1ADE&gt;FC<animate attributeName="y" from="-430" to="410" dur="12.96s" begin="-9.59s" repeatCount="indefinite"/></text>
+<text x="936" y="-430" opacity="0.41" letter-spacing="1" writing-mode="tb">0F1DCD1/E{0&lt;{FE0B{D}/F&lt;<animate attributeName="y" from="-430" to="410" dur="10.98s" begin="-15.17s" repeatCount="indefinite"/></text>
+<text x="957" y="-430" opacity="0.81" letter-spacing="1" writing-mode="tb">ACF&gt;F10&lt;}/B&gt;AC{0{E1B1F1<animate attributeName="y" from="-430" to="410" dur="12.83s" begin="-13.54s" repeatCount="indefinite"/></text>
+<text x="978" y="-430" opacity="0.74" letter-spacing="1" writing-mode="tb">C{&gt;CEFFBF{AEB}{&gt;A1C//ED<animate attributeName="y" from="-430" to="410" dur="15.41s" begin="-7.88s" repeatCount="indefinite"/></text>
+<text x="999" y="-430" opacity="0.5" letter-spacing="1" writing-mode="tb">C&gt;C}}&lt;FAF{FDD{/{EFDB&gt;B}<animate attributeName="y" from="-430" to="410" dur="10.45s" begin="-2.3s" repeatCount="indefinite"/></text>
+<text x="1020" y="-430" opacity="0.64" letter-spacing="1" writing-mode="tb">D&gt;F&gt;/EE&lt;/&lt;AF0A{}D1F1{F0<animate attributeName="y" from="-430" to="410" dur="13.5s" begin="-9.44s" repeatCount="indefinite"/></text>
+</g>
+<g transform="translate(500 127)" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+<path d="M-26 13 C-34 7 -37 -4 -33 -15 L-33 -27 L-20 -21 Q0 -30 20 -21 L33 -27 L33 -15 C37 -4 34 7 26 13 C21 18 13 20 8 20 L8 32 M-8 32 L-8 20 C-13 20 -21 18 -26 13 M-8 24 C-22 27 -24 18 -31 17"/>
+</g>
+<!-- Name Glitching In & Out with Red Glyphs -->
+<g font-family="Consolas,Monaco,monospace" font-size="39" font-weight="700" letter-spacing="3" text-anchor="middle">
+  <text x="500" y="207" fill="#a855f7" opacity="0" filter="url(#glow)">ANIRUDH ANIL
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; -4 0; 3 -1; -3 1; 4 0; 0 0" keyTimes="0;0.78;0.82;0.86;0.90;0.95;1" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.85;0.15;0.9;0.4;0" keyTimes="0;0.78;0.82;0.86;0.90;0.95;1" dur="4.5s" repeatCount="indefinite"/>
+  </text>
+  <text x="500" y="207" fill="#f5f5f7">ANIRUDH ANIL
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; 2 0; -3 0; 2 1; -1 0; 0 0" keyTimes="0;0.78;0.82;0.86;0.90;0.95;1" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0.15;0.85;0.05;0.7;1" keyTimes="0;0.78;0.82;0.86;0.90;0.95;1" dur="4.5s" repeatCount="indefinite"/>
+  </text>
+  <text x="500" y="207" fill="#c084fc" filter="url(#glow)" opacity="0">4N1RUDH @N!L
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; 4 0; -5 0; 3 0; -2 0; 0 0" keyTimes="0;0.78;0.82;0.86;0.90;0.95;1" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.95;0.1;0.95;0.25;0" keyTimes="0;0.78;0.82;0.86;0.90;0.95;1" dur="4.5s" repeatCount="indefinite"/>
+  </text>
+</g>
+<rect x="672" y="177" width="4" height="36" fill="#c084fc"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.45;.5;1" dur="1.2s" repeatCount="indefinite"/></rect>
+<!-- Details Glitching In & Out with Red Glyphs -->
+<g font-family="Consolas,Monaco,monospace" font-size="14" letter-spacing="2" text-anchor="middle">
+  <text x="500" y="245" fill="#a855f7" opacity="0" filter="url(#glow)">3RD YEAR B.TECH  /  COMPUTER SCIENCE
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; 3 0; -4 1; 3 -1; -2 0; 0 0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.8;0.2;0.85;0.3;0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
+  </text>
+  <text x="500" y="245" fill="#d8b4fe">3RD YEAR B.TECH  /  COMPUTER SCIENCE
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; -2 0; 3 0; -2 -1; 1 0; 0 0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0.1;0.8;0.05;0.75;1" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
+  </text>
+  <text x="500" y="245" fill="#c084fc" filter="url(#glow)" opacity="0">3RD Y34R B.T3CH  /  C0MPUT3R SC!3NC3
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; -4 0; 4 0; -3 0; 2 0; 0 0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.9;0.15;0.95;0.2;0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
+  </text>
+</g>
+<g font-family="Consolas,Monaco,monospace" font-size="12" letter-spacing="1" fill="#aeb0bb"><text x="35" y="33">&gt; SYSTEM.INIT // DEVELOPER PROFILE</text><text x="965" y="33" text-anchor="end" fill="#c084fc">● ONLINE</text><text x="35" y="335">BUILD • BREAK • LEARN • REPEAT</text><text x="965" y="335" text-anchor="end">EST. 2026</text></g>
+</g></svg>
