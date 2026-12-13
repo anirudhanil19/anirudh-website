@@ -220,42 +220,72 @@ if (hangingId && idCard) {
   const targetAmplitude = 0.11;
   const baseStrapHeight = 56;
 
-  hangingId.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    isDragging = true;
-    dragStartX = e.clientX - pullX * 1.4;
-    dragStartY = e.clientY - pullY * 1.4;
-    lastPointerX = e.clientX;
-    hangingId.setPointerCapture(e.pointerId);
-  });
+  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+  let gyroOffsetRad = 0;
 
-  window.addEventListener("pointermove", (e) => {
-    if (!isDragging) return;
-    const rawX = (e.clientX - dragStartX) * 0.72;
-    const rawY = (e.clientY - dragStartY) * 0.65;
+  if (!isTouchDevice) {
+    // Desktop: Elastic pull + hover swing
+    hangingId.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      isDragging = true;
+      dragStartX = e.clientX - pullX * 1.4;
+      dragStartY = e.clientY - pullY * 1.4;
+      lastPointerX = e.clientX;
+      hangingId.setPointerCapture(e.pointerId);
+    });
 
-    // Soft rubber-band clamp so it feels elastic
-    pullX = Math.max(-140, Math.min(140, rawX));
-    pullY = Math.max(-30, Math.min(130, rawY));
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const rawX = (e.clientX - dragStartX) * 0.72;
+      const rawY = (e.clientY - dragStartY) * 0.65;
 
-    const dx = e.clientX - lastPointerX;
-    lastPointerX = e.clientX;
-    velocity -= dx * 0.0012;
-  });
+      // Soft rubber-band clamp so it feels elastic
+      pullX = Math.max(-140, Math.min(140, rawX));
+      pullY = Math.max(-30, Math.min(130, rawY));
 
-  window.addEventListener("pointerup", () => {
-    if (!isDragging) return;
-    isDragging = false;
-    // Convert sideways pull into natural swing momentum on release
-    velocity -= pullX * 0.00055;
-  });
+      const dx = e.clientX - lastPointerX;
+      lastPointerX = e.clientX;
+      velocity -= dx * 0.0012;
+    });
 
-  hangingId.addEventListener("pointerenter", (e) => {
-    if (isDragging) return;
-    const rect = hangingId.getBoundingClientRect();
-    const side = e.clientX < rect.left + rect.width / 2 ? -1 : 1;
-    velocity += side * 0.007;
-  });
+    window.addEventListener("pointerup", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      // Convert sideways pull into natural swing momentum on release
+      velocity -= pullX * 0.00055;
+    });
+
+    hangingId.addEventListener("pointerenter", (e) => {
+      if (isDragging) return;
+      const rect = hangingId.getBoundingClientRect();
+      const side = e.clientX < rect.left + rect.width / 2 ? -1 : 1;
+      velocity += side * 0.007;
+    });
+  } else {
+    // Mobile: Gyroscope tilt controls gravity equilibrium; no touch/hover reaction
+    const handleOrientation = (e) => {
+      if (typeof e.gamma === "number") {
+        // Clamp tilt to +-45 deg and map to natural pendulum angle
+        const clampedGamma = Math.max(-45, Math.min(45, e.gamma));
+        gyroOffsetRad = (-clampedGamma * Math.PI) / 180 * 0.55;
+      }
+    };
+
+    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+      const requestGyro = () => {
+        DeviceOrientationEvent.requestPermission()
+          .then((state) => {
+            if (state === "granted") {
+              window.addEventListener("deviceorientation", handleOrientation, { passive: true });
+            }
+          })
+          .catch(() => {});
+      };
+      window.addEventListener("touchstart", requestGyro, { once: true, passive: true });
+    } else if ("DeviceOrientationEvent" in window) {
+      window.addEventListener("deviceorientation", handleOrientation, { passive: true });
+    }
+  }
 
   function stepPendulum() {
     if (!isDragging) {
@@ -267,15 +297,15 @@ if (hangingId && idCard) {
       pullX += pullVelX;
       pullY += pullVelY;
 
-      // Slow, weighty gravity pendulum
-      const accel = -gravity * Math.sin(angle);
+      // Slow, weighty gravity pendulum (reacts to gyroOffsetRad on mobile)
+      const accel = -gravity * Math.sin(angle - gyroOffsetRad);
       velocity = (velocity + accel) * damping;
 
-      const energy = 0.5 * velocity * velocity + gravity * (1 - Math.cos(angle));
+      const energy = 0.5 * velocity * velocity + gravity * (1 - Math.cos(angle - gyroOffsetRad));
       const targetEnergy = gravity * (1 - Math.cos(targetAmplitude));
       if (energy < targetEnergy && Math.abs(velocity) > 0.00005) {
         velocity += Math.sign(velocity) * 0.00007;
-      } else if (Math.abs(angle) < 0.01 && Math.abs(velocity) <= 0.00005) {
+      } else if (Math.abs(angle - gyroOffsetRad) < 0.01 && Math.abs(velocity) <= 0.00005) {
         velocity = 0.004;
       }
 

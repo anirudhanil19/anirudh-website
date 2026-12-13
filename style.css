@@ -1167,6 +1167,8 @@ a {
     top: auto;
     right: auto;
     margin-bottom: 0.5rem;
+    cursor: default;
+    touch-action: pan-y;
   }
 
   .lanyard-strap {
