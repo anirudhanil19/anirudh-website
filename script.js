@@ -476,5 +476,119 @@ if (githubSplash && ghCountdown) {
   });
 }
 
+// ================= INTERACTIVE IDE TABS, CODE SNIPPETS & ATTENDFLOW SWITCHER =================
+document.querySelectorAll(".ide-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const target = tab.getAttribute("data-ide-tab");
+    document.querySelectorAll(".ide-tab").forEach((t) => t.classList.remove("active"));
+    document.querySelectorAll(".ide-pane").forEach((p) => p.classList.remove("active"));
+    tab.classList.add("active");
+    const pane = document.querySelector(`[data-ide-pane="${target}"]`);
+    if (pane) pane.classList.add("active");
+  });
+});
+
+document.querySelectorAll(".snippet-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const target = tab.getAttribute("data-snippet");
+    document.querySelectorAll(".snippet-tab").forEach((t) => t.classList.remove("active"));
+    document.querySelectorAll(".snippet-pane").forEach((p) => p.classList.remove("active"));
+    tab.classList.add("active");
+    const pane = document.querySelector(`[data-snippet-pane="${target}"]`);
+    if (pane) pane.classList.add("active");
+  });
+});
+
+// AttendFlow Dashboard <-> Sign In preview switcher
+const afUrl = document.getElementById("attendflowUrl");
+const afDashShot = document.getElementById("afDashShot");
+const afIndexShot = document.getElementById("afIndexShot");
+
+document.querySelectorAll("[data-af-view]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const view = btn.getAttribute("data-af-view");
+    document.querySelectorAll("[data-af-view]").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    if (view === "dashboard") {
+      if (afDashShot) afDashShot.classList.add("active-shot");
+      if (afIndexShot) afIndexShot.classList.remove("active-shot");
+      if (afUrl) afUrl.textContent = "attendflow-iota.vercel.app/dashboard";
+    } else {
+      if (afDashShot) afDashShot.classList.remove("active-shot");
+      if (afIndexShot) afIndexShot.classList.add("active-shot");
+      if (afUrl) afUrl.textContent = "attendflow-iota.vercel.app/";
+    }
+  });
+});
+
+// ================= TYPEWRITER BIO & COUNT-UP METRICS =================
+const typewriterEl = document.getElementById("typewriterLine");
+if (typewriterEl) {
+  const fullText = typewriterEl.getAttribute("data-text") || "";
+  let charIdx = 0;
+  let startedTypewriter = false;
+
+  const typeObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !startedTypewriter) {
+          startedTypewriter = true;
+          const timer = setInterval(() => {
+            charIdx += 1;
+            typewriterEl.textContent = fullText.slice(0, charIdx);
+            if (charIdx >= fullText.length) clearInterval(timer);
+          }, 26);
+          typeObserver.unobserve(typewriterEl);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+  typeObserver.observe(typewriterEl);
+}
+
+const metricNums = document.querySelectorAll(".metric-num");
+if (metricNums.length) {
+  const countObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const targetVal = parseInt(el.getAttribute("data-count"), 10) || 0;
+        const suffix = el.getAttribute("data-suffix") || "";
+        const duration = 900;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = `${Math.round(targetVal * eased)}${suffix}`;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        countObserver.unobserve(el);
+      });
+    },
+    { threshold: 0.4 }
+  );
+  metricNums.forEach((m) => countObserver.observe(m));
+}
+
+// ================= SUBTLE MAGNETIC BUTTONS =================
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+    btn.addEventListener("pointermove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+      btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    });
+    btn.addEventListener("pointerleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
+
 // ================= FOOTER YEAR =================
 document.getElementById("year").textContent = new Date().getFullYear();
