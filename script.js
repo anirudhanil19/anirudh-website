@@ -81,13 +81,20 @@ if (window.matchMedia("(pointer: fine)").matches) {
   });
 }
 
-// ================= HERO EDITORIAL SLOGAN + CYBERPUNK GLITCH SWAP =================
+// ================= HERO SLOGAN + CYBERPUNK GLITCH SWAP =================
 const heroSlogans = [
-  { top: "Build with intent.", bottom: "Ship with clarity.", mood: "radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.16), transparent 65%)" },
-  { top: "Clean interfaces,", bottom: "dependable logic.", mood: "radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.14), transparent 65%)" },
-  { top: "From architecture", bottom: "to live deployment.", mood: "radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.16), transparent 65%)" },
-  { top: "Code that scales,", bottom: "design that breathes.", mood: "radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.14), transparent 65%)" },
-  { top: "Engineering systems,", bottom: "crafted line by line.", mood: "radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.15), transparent 65%)" },
+  { top: "Code, Data &", bottom: "Liquid Interfaces.", mood: "radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.16), transparent 65%)" },
+  { top: "Python & Java", bottom: "for real-world apps.", mood: "radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.14), transparent 65%)" },
+  { top: "Full-Stack Web", bottom: "built to feel fast.", mood: "radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.16), transparent 65%)" },
+  { top: "Data Science", bottom: "meets clean UI.", mood: "radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.14), transparent 65%)" },
+  { top: "From raw data", bottom: "to live web apps.", mood: "radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.15), transparent 65%)" },
+  { top: "Java OOP,", bottom: "Web & Supabase.", mood: "radial-gradient(circle at 50% 42%, rgba(139, 92, 246, 0.16), transparent 65%)" },
+  { top: "Solving problems", bottom: "with clean logic.", mood: "radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.15), transparent 65%)" },
+  { top: "Built in Kerala,", bottom: "deployed to Vercel.", mood: "radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.15), transparent 65%)" },
+  { top: "Interfaces that", bottom: "move with intent.", mood: "radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.15), transparent 65%)" },
+  { top: "Algorithms, APIs", bottom: "& pixel craft.", mood: "radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.16), transparent 65%)" },
+  { top: "3rd-Year CSE,", bottom: "shipping real tools.", mood: "radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.15), transparent 65%)" },
+  { top: "Data-driven", bottom: "by design.", mood: "radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.14), transparent 65%)" },
 ];
 
 let roleIdx = 0;
