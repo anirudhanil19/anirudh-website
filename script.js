@@ -1,25 +1,67 @@
-// ================= DYNAMIC RESPONSIVE LIQUID PARALLAX =================
+// ================= DYNAMIC CURSOR-INTERACTIVE LIQUID BACKGROUND =================
 const orbs = document.querySelectorAll(".liquid-orb");
+const cursorOrb = document.getElementById("cursorOrb");
+const cursorOrbTrail = document.getElementById("cursorOrbTrail");
 let targetX = 0;
 let targetY = 0;
 let currentX = 0;
 let currentY = 0;
+let cursorTargetX = window.innerWidth * 0.5;
+let cursorTargetY = window.innerHeight * 0.4;
+let cursorCurrentX = cursorTargetX;
+let cursorCurrentY = cursorTargetY;
+let trailX = cursorTargetX;
+let trailY = cursorTargetY;
 
 if (window.matchMedia("(pointer: fine)").matches) {
   window.addEventListener("pointermove", (e) => {
-    targetX = (e.clientX / window.innerWidth - 0.5) * 80;
-    targetY = (e.clientY / window.innerHeight - 0.5) * 80;
+    targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+    cursorTargetX = e.clientX;
+    cursorTargetY = e.clientY;
+    if (cursorOrb) cursorOrb.style.opacity = "0.95";
+    if (cursorOrbTrail) cursorOrbTrail.style.opacity = "0.85";
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    if (cursorOrb) cursorOrb.style.opacity = "0";
+    if (cursorOrbTrail) cursorOrbTrail.style.opacity = "0";
   });
 
   function animateBackground() {
-    currentX += (targetX - currentX) * 0.05;
-    currentY += (targetY - currentY) * 0.05;
+    currentX += (targetX - currentX) * 0.065;
+    currentY += (targetY - currentY) * 0.065;
 
-    orbs.forEach((orb) => {
-      const speed = parseFloat(orb.getAttribute("data-parallax")) || 0.02;
-      orb.style.marginLeft = `${currentX * speed * 12}px`;
-      orb.style.marginTop = `${currentY * speed * 12}px`;
+    // GPU-accelerated parallax across all 3 aurora orbs
+    orbs.forEach((orb, idx) => {
+      const depth = idx === 0 ? 110 : idx === 1 ? -130 : 85;
+      const scrollShift = (window.scrollY || 0) * (idx === 1 ? -0.05 : 0.04);
+      orb.style.translate = `${(currentX * depth).toFixed(1)}px ${(currentY * depth + scrollShift).toFixed(1)}px`;
     });
+
+    // Primary liquid orb: stretches dynamically along cursor velocity
+    if (cursorOrb) {
+      const vx = cursorTargetX - cursorCurrentX;
+      const vy = cursorTargetY - cursorCurrentY;
+      cursorCurrentX += vx * 0.11;
+      cursorCurrentY += vy * 0.11;
+
+      const speed = Math.min(Math.hypot(vx, vy), 140);
+      const stretch = 1 + speed * 0.0028;
+      const squash = 1 / Math.sqrt(stretch);
+      const moveAngle = Math.atan2(vy, vx) * (180 / Math.PI);
+
+      cursorOrb.style.transform =
+        `translate3d(${(cursorCurrentX - 260).toFixed(1)}px, ${(cursorCurrentY - 260).toFixed(1)}px, 0) ` +
+        `rotate(${moveAngle.toFixed(1)}deg) scale(${stretch.toFixed(3)}, ${squash.toFixed(3)})`;
+    }
+
+    // Secondary lagging pink-violet liquid wake
+    if (cursorOrbTrail) {
+      trailX += (cursorCurrentX - trailX) * 0.055;
+      trailY += (cursorCurrentY - trailY) * 0.055;
+      cursorOrbTrail.style.transform = `translate3d(${(trailX - 230).toFixed(1)}px, ${(trailY - 230).toFixed(1)}px, 0)`;
+    }
 
     requestAnimationFrame(animateBackground);
   }
@@ -56,6 +98,12 @@ const roles = [
   "Turning CS theory into real software.",
   "Designing clean, responsive interfaces.",
   "Computer Science Student",
+  "Engineering with Java & OOP principles.",
+  "Building full-stack apps with Supabase.",
+  "Exploring Computer Architecture & Logic.",
+  "Shipping zero-framework Vanilla JS apps.",
+  "Bridging Digital Design & modern code.",
+  "Solving problems with clean algorithms.",
 ];
 
 let roleIdx = 0;
@@ -142,27 +190,78 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// ================= RESUME MODAL =================
+// ================= RESUME MODAL (MAC GENIE + JELLY EFFECT) =================
 const resumeModal = document.getElementById("resumeModal");
+const modalPanel = resumeModal ? resumeModal.querySelector(".modal-panel") : null;
 const openTriggers = [
   document.getElementById("openResumeNav"),
   document.getElementById("openResumeHero"),
   document.getElementById("openResumeContact"),
 ];
 const closeBtn = document.getElementById("closeResumeModal");
+let lastResumeTrigger = document.getElementById("openResumeNav");
+let isClosingModal = false;
 
-function openModal() {
+function setGenieOrigin(triggerEl) {
+  if (!modalPanel || !triggerEl) return;
+  const rect = triggerEl.getBoundingClientRect();
+  const btnCenterX = rect.left + rect.width / 2;
+  const btnCenterY = rect.top + rect.height / 2;
+  const dx = btnCenterX - window.innerWidth / 2;
+  const dy = btnCenterY - window.innerHeight / 2;
+  modalPanel.style.setProperty("--genie-x", `${dx.toFixed(1)}px`);
+  modalPanel.style.setProperty("--genie-y", `${dy.toFixed(1)}px`);
+}
+
+function pulseJelly(el) {
+  if (!el) return;
+  el.classList.remove("jelly-pop");
+  void el.offsetWidth;
+  el.classList.add("jelly-pop");
+}
+
+function openModal(triggerEl) {
+  if (!resumeModal || !modalPanel) return;
+  isClosingModal = false;
+  if (triggerEl) lastResumeTrigger = triggerEl;
+
+  setGenieOrigin(lastResumeTrigger);
+  pulseJelly(lastResumeTrigger);
+
+  modalPanel.classList.remove("genie-out");
+  void modalPanel.offsetWidth;
+  modalPanel.classList.add("genie-in");
+
   resumeModal.classList.add("open");
   resumeModal.setAttribute("aria-hidden", "false");
 }
 
 function closeModal() {
-  resumeModal.classList.remove("open");
-  resumeModal.setAttribute("aria-hidden", "true");
+  if (!resumeModal || !modalPanel || isClosingModal || !resumeModal.classList.contains("open")) return;
+  isClosingModal = true;
+
+  // Recalculate button position in case user scrolled while modal was open
+  setGenieOrigin(lastResumeTrigger);
+
+  modalPanel.classList.remove("genie-in");
+  void modalPanel.offsetWidth;
+  modalPanel.classList.add("genie-out");
+
+  const finishClose = () => {
+    if (!isClosingModal) return;
+    isClosingModal = false;
+    resumeModal.classList.remove("open");
+    resumeModal.setAttribute("aria-hidden", "true");
+    modalPanel.classList.remove("genie-out");
+    pulseJelly(lastResumeTrigger);
+  };
+
+  modalPanel.addEventListener("animationend", finishClose, { once: true });
+  setTimeout(finishClose, 700);
 }
 
 openTriggers.forEach((btn) => {
-  if (btn) btn.addEventListener("click", openModal);
+  if (btn) btn.addEventListener("click", () => openModal(btn));
 });
 
 closeBtn.addEventListener("click", closeModal);
@@ -193,81 +292,29 @@ const revealObserver = new IntersectionObserver(
 
 revealElements.forEach((el) => revealObserver.observe(el));
 
-// ================= ELASTIC PULL + NATURAL GRAVITY PENDULUM FOR ID CARD =================
+// ================= FREE SLOW GRAVITY PENDULUM + MOBILE GYROSCOPE =================
 const hangingId = document.getElementById("hangingId");
 const idCard = document.getElementById("idCard");
-const lanyardStrap = document.querySelector(".lanyard-strap");
 
 if (hangingId && idCard) {
-  let angle = 0.11;       // ~6.3 deg initial release
+  let angle = 0.1;       // ~5.7 deg initial release
   let velocity = 0;
   let cardAngle = 0;
   let cardVelocity = 0;
 
-  // Elastic 2D pull state (stretch & snap-back)
-  let pullX = 0;
-  let pullY = 0;
-  let pullVelX = 0;
-  let pullVelY = 0;
-
-  let isDragging = false;
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let lastPointerX = 0;
-
-  const gravity = 0.0014;
-  const damping = 0.996;
-  const targetAmplitude = 0.11;
-  const baseStrapHeight = 56;
+  const gravity = 0.0011;
+  const damping = 0.9965;
+  const targetAmplitude = 0.105; // ~6 deg slow free dangle
 
   const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
   let gyroOffsetRad = 0;
 
-  if (!isTouchDevice) {
-    // Desktop: Elastic pull + hover swing
-    hangingId.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      isDragging = true;
-      dragStartX = e.clientX - pullX * 1.4;
-      dragStartY = e.clientY - pullY * 1.4;
-      lastPointerX = e.clientX;
-      hangingId.setPointerCapture(e.pointerId);
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      const rawX = (e.clientX - dragStartX) * 0.72;
-      const rawY = (e.clientY - dragStartY) * 0.65;
-
-      // Soft rubber-band clamp so it feels elastic
-      pullX = Math.max(-140, Math.min(140, rawX));
-      pullY = Math.max(-30, Math.min(130, rawY));
-
-      const dx = e.clientX - lastPointerX;
-      lastPointerX = e.clientX;
-      velocity -= dx * 0.0012;
-    });
-
-    window.addEventListener("pointerup", () => {
-      if (!isDragging) return;
-      isDragging = false;
-      // Convert sideways pull into natural swing momentum on release
-      velocity -= pullX * 0.00055;
-    });
-
-    hangingId.addEventListener("pointerenter", (e) => {
-      if (isDragging) return;
-      const rect = hangingId.getBoundingClientRect();
-      const side = e.clientX < rect.left + rect.width / 2 ? -1 : 1;
-      velocity += side * 0.007;
-    });
-  } else {
-    // Mobile: Gyroscope tilt controls gravity equilibrium; no touch/hover reaction
+  if (isTouchDevice) {
+    // Mobile: Reversed gyroscope tilt controls gravity equilibrium; no touch/hover reaction
     const handleOrientation = (e) => {
       if (typeof e.gamma === "number") {
-        // Clamp tilt to +-45 deg and map to natural pendulum angle
         const clampedGamma = Math.max(-45, Math.min(45, e.gamma));
-        gyroOffsetRad = (-clampedGamma * Math.PI) / 180 * 0.55;
+        gyroOffsetRad = (clampedGamma * Math.PI) / 180 * 0.55;
       }
     };
 
@@ -288,51 +335,30 @@ if (hangingId && idCard) {
   }
 
   function stepPendulum() {
-    if (!isDragging) {
-      // Elastic spring snap-back for pullX / pullY
-      const springK = 0.12;
-      const springDamp = 0.82;
-      pullVelX = (pullVelX - pullX * springK) * springDamp;
-      pullVelY = (pullVelY - pullY * springK) * springDamp;
-      pullX += pullVelX;
-      pullY += pullVelY;
+    // Slow, weighty free gravity pendulum (reacts only to gyroscope on mobile, never to mouse/touch)
+    const accel = -gravity * Math.sin(angle - gyroOffsetRad);
+    velocity = (velocity + accel) * damping;
 
-      // Slow, weighty gravity pendulum (reacts to gyroOffsetRad on mobile)
-      const accel = -gravity * Math.sin(angle - gyroOffsetRad);
-      velocity = (velocity + accel) * damping;
-
-      const energy = 0.5 * velocity * velocity + gravity * (1 - Math.cos(angle - gyroOffsetRad));
-      const targetEnergy = gravity * (1 - Math.cos(targetAmplitude));
-      if (energy < targetEnergy && Math.abs(velocity) > 0.00005) {
-        velocity += Math.sign(velocity) * 0.00007;
-      } else if (Math.abs(angle - gyroOffsetRad) < 0.01 && Math.abs(velocity) <= 0.00005) {
-        velocity = 0.004;
-      }
-
-      angle += velocity;
-    } else {
-      // Lean card naturally toward the pull direction
-      const targetPullAngle = -pullX * 0.0028;
-      angle += (targetPullAngle - angle) * 0.22;
-      velocity *= 0.8;
+    const energy = 0.5 * velocity * velocity + gravity * (1 - Math.cos(angle - gyroOffsetRad));
+    const targetEnergy = gravity * (1 - Math.cos(targetAmplitude));
+    if (energy < targetEnergy && Math.abs(velocity) > 0.00005) {
+      velocity += Math.sign(velocity) * 0.000055;
+    } else if (Math.abs(angle - gyroOffsetRad) < 0.01 && Math.abs(velocity) <= 0.00005) {
+      velocity = 0.0035;
     }
 
+    angle += velocity;
+
     // Secondary pivot at the metal clasp
-    const targetCardAngle = -velocity * 18 - pullVelX * 0.004;
-    const cardAccel = (targetCardAngle - cardAngle) * 0.07;
-    cardVelocity = (cardVelocity + cardAccel) * 0.88;
+    const targetCardAngle = -velocity * 18;
+    const cardAccel = (targetCardAngle - cardAngle) * 0.06;
+    cardVelocity = (cardVelocity + cardAccel) * 0.9;
     cardAngle += cardVelocity;
 
     const deg = (angle * 180) / Math.PI;
     const cardDeg = (cardAngle * 180) / Math.PI;
 
-    // Stretch black lanyard strap dynamically based on vertical pull
-    if (lanyardStrap) {
-      const stretchedHeight = Math.max(36, baseStrapHeight + pullY * 0.85);
-      lanyardStrap.style.height = `${stretchedHeight.toFixed(1)}px`;
-    }
-
-    hangingId.style.transform = `translate3d(${(pullX * 0.45).toFixed(1)}px, 0, 0) rotate(${deg.toFixed(3)}deg)`;
+    hangingId.style.transform = `rotate(${deg.toFixed(3)}deg)`;
     idCard.style.transform = `rotate(${cardDeg.toFixed(3)}deg)`;
 
     requestAnimationFrame(stepPendulum);
