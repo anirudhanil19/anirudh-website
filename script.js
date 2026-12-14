@@ -149,11 +149,34 @@ setInterval(() => {
   glitchToText(item.top, item.bottom, item.mood);
 }, 4200);
 
-// ================= NAVBAR SCROLL STATE =================
+// ================= NAVBAR SCROLL STATE, PROGRESS BAR & SLIDING PILL =================
 const navbar = document.getElementById("navbar");
+const scrollProgress = document.getElementById("scrollProgress");
+const navLinksWrap = document.getElementById("navLinks");
+const navPill = document.getElementById("navPillIndicator");
+
 window.addEventListener("scroll", () => {
-  navbar.classList.toggle("scrolled", window.scrollY > 24);
-});
+  const y = window.scrollY;
+  navbar.classList.toggle("scrolled", y > 24);
+  if (scrollProgress) {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
+    scrollProgress.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
+  }
+}, { passive: true });
+
+if (navLinksWrap && navPill) {
+  navLinksWrap.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("pointerenter", () => {
+      navPill.style.opacity = "1";
+      navPill.style.width = `${link.offsetWidth}px`;
+      navPill.style.transform = `translateX(${link.offsetLeft}px)`;
+    });
+  });
+  navLinksWrap.addEventListener("pointerleave", () => {
+    navPill.style.opacity = "0";
+  });
+}
 
 // ================= LIGHT / DARK THEME TOGGLE =================
 const themeToggle = document.getElementById("themeToggle");

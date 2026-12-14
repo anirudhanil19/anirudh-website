@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ================= DYNAMIC LIQUID AURORA BACKGROUND ================= -->
   <div class="liquid-canvas" aria-hidden="true">
@@ -27,7 +28,8 @@
         <span class="brand-name">Anirudh Anil</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <span class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></span>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Work</a>
