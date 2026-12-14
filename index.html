@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anirudh Anil — Interactive Portfolio</title>
+  <title>Anirudh Anil &mdash; Developer &amp; CS Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="description" content="Interactive portfolio of Anirudh Anil, B.E. Computer Science &amp; Engineering student at Noorul Islam Centre for Higher Education and Data Science Intern." />
+  <meta name="description" content="Portfolio of Anirudh Anil, B.E. Computer Science &amp; Engineering student at Noorul Islam Centre for Higher Education and Data Science Intern." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Top Scroll Progress Bar -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- ================= DYNAMIC CURSOR-INTERACTIVE AURORA ================= -->
+  <!-- ================= DYNAMIC LIQUID AURORA BACKGROUND ================= -->
   <div class="liquid-canvas" aria-hidden="true">
     <div class="liquid-orb orb-1" data-parallax="0.03"></div>
     <div class="liquid-orb orb-2" data-parallax="-0.025"></div>
@@ -31,15 +28,13 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#bento">Profile</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#projects">Work</a>
         <a href="#contact">Connect</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" id="openCmdPalette" class="cmd-trigger" title="Open Command Palette (Ctrl+K)" aria-label="Open Command Palette">
-          <span>&#8984;K</span>
-        </button>
         <button type="button" id="themeToggle" class="glass-pill-btn" aria-label="Toggle light or dark theme" title="Switch theme">
           Light
         </button>
@@ -52,10 +47,8 @@
 
   <!-- ================= MAIN CONTENT ================= -->
   <main>
-    <!-- SPLIT STAGE HERO -->
+    <!-- HERO -->
     <section id="home" class="hero">
-      <div class="hero-mood-bg" id="heroMoodBg" aria-hidden="true"></div>
-
       <!-- Hanging Frosted Glass ID Card from Top Right -->
       <aside class="hanging-id-wrapper" id="hangingId" aria-label="Developer ID Card">
         <div class="lanyard-strap" aria-hidden="true"></div>
@@ -76,7 +69,7 @@
             <img src="assets/anirudh.jpg" alt="Portrait of Anirudh Anil" class="id-photo" />
           </div>
 
-          <p class="id-role-italic">Developer &middot; BE CSE</p>
+          <p class="id-role-italic">Developer · BE CSE</p>
           <h2 class="id-name-stacked">Anirudh Anil</h2>
           <p class="id-college">Noorul Islam Centre for Higher Education</p>
 
@@ -90,43 +83,49 @@
         </div>
       </aside>
 
-      <div class="container hero-stage">
+      <div class="hero-mood-bg" id="heroMoodBg" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
         <div class="glass-badge reveal-up">
           <span class="live-dot"></span>
-          <span>B.E. Computer Science &amp; Engineering &middot; Data Science Intern</span>
+          <span>FIELD NOTES 01—04 &middot; SOFTWARE &amp; SYSTEMS</span>
         </div>
 
         <h1 class="hero-title reveal-up delay-1">
-          <span class="hero-slogan-top" id="heroSloganTop">Build with intent.</span>
-          <span class="hero-dynamic serif-italic liquid-gradient-text" id="heroRole" data-text="Ship with clarity.">Ship with clarity.</span>
+          <span class="hero-slogan-top" id="heroSloganTop">I turn ideas</span>
+          <span class="hero-dynamic serif-italic liquid-gradient-text" id="heroRole" data-text="into useful software.">into useful software.</span>
         </h1>
 
-        <div class="hero-actions reveal-up delay-2">
-          <a href="#projects" class="glow-btn btn-lg magnetic-btn">Explore Work &rarr;</a>
-          <button type="button" id="openResumeHero" class="glass-pill-btn btn-lg magnetic-btn">View Resume</button>
-          <button type="button" id="copyEmailHero" class="glass-pill-btn btn-lg cmd-copy-pill" data-copy="anirudhanil2006@gmail.com">
-            $ copy email
-          </button>
+        <div class="hero-manifesto reveal-up delay-2">
+          <p>A working logbook of interfaces, systems, and small details that make software feel considered.</p>
+          <p class="manifesto-accent">Computer science student · Data science intern · Builder</p>
         </div>
 
-        <p class="hero-availability reveal-up delay-3">PRESS <kbd>CTRL</kbd> + <kbd>K</kbd> FOR QUICK COMMANDS &middot; AVAILABLE FOR INTERNSHIPS</p>
+        <div class="hero-actions reveal-up delay-3">
+          <a href="#projects" class="glow-btn btn-lg magnetic-btn">Read the field notes</a>
+          <button type="button" id="openResumeHero" class="glass-pill-btn btn-lg magnetic-btn">View Resume</button>
+        </div>
+
+        <p class="hero-availability reveal-up delay-3">AVAILABLE FOR INTERNSHIPS &amp; COLLABORATIONS</p>
       </div>
     </section>
 
-    <!-- ================= 12-COLUMN INTERACTIVE BENTO DASHBOARD ================= -->
-    <section id="bento" class="section">
+    <!-- ABOUT & EXPERIENCE (CODE-THEMED IDE + TIMELINE) -->
+    <section id="about" class="section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">// 01. profile_bento</span>
-          <h2>Code, Experience &amp; Toolkit</h2>
+          <span class="section-tag">// 01. about_and_experience</span>
+          <h2>The person behind the projects</h2>
         </div>
 
-        <div class="bento-grid">
-          <!-- Col 1-6: Interactive IDE Window -->
-          <div class="glass-card ide-card tilt-card bento-6 reveal-up">
+        <div class="grid-2">
+          <!-- Interactive IDE Code Card -->
+          <div class="glass-card ide-card tilt-card reveal-up">
             <div class="card-shine"></div>
             <div class="ide-topbar">
-              <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="ide-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
               <div class="ide-tabs" role="tablist" aria-label="Profile code files">
                 <button type="button" class="ide-tab active" data-ide-tab="profile">profile.ts</button>
                 <button type="button" class="ide-tab" data-ide-tab="edu">education.json</button>
@@ -136,9 +135,9 @@
             <div class="ide-pane active" data-ide-pane="profile">
               <pre class="ide-code"><code><span class="tok-kw">const</span> <span class="tok-var">anirudh</span> = {
   <span class="tok-key">role</span>: <span class="tok-str">"3rd Year B.E. CSE Student"</span>,
-  <span class="tok-key">intern</span>: <span class="tok-str">"Ethqan Technologies (Data Science)"</span>,
   <span class="tok-key">campus</span>: <span class="tok-str">"NICHE, Kanyakumari"</span>,
   <span class="tok-key">hometown</span>: <span class="tok-str">"Kozhikode, Kerala"</span>,
+  <span class="tok-key">focus</span>: [<span class="tok-str">"Web Dev"</span>, <span class="tok-str">"Java OOP"</span>, <span class="tok-str">"Data Science"</span>],
   <span class="tok-key">openTo</span>: <span class="tok-str">"Internships &amp; Collaborations"</span>
 };</code></pre>
               <p class="ide-typewriter" id="typewriterLine" data-text="> Building clean interfaces · Writing dependable logic · Shipping complete apps."></p>
@@ -153,6 +152,7 @@
 }</code></pre>
             </div>
 
+            <!-- Animated Count-Up Metrics -->
             <div class="ide-metrics">
               <div class="metric-box">
                 <span class="metric-num" data-count="2" data-suffix="+">0</span>
@@ -160,7 +160,7 @@
               </div>
               <div class="metric-box">
                 <span class="metric-num" data-count="14" data-suffix="+">0</span>
-                <span class="metric-label">Verified Skills</span>
+                <span class="metric-label">Core Skills</span>
               </div>
               <div class="metric-box">
                 <span class="metric-num" data-count="2028" data-suffix="">0</span>
@@ -169,8 +169,8 @@
             </div>
           </div>
 
-          <!-- Col 7-12: Experience & Education Timeline -->
-          <div class="glass-card tilt-card bento-6 reveal-up delay-1">
+          <!-- Experience & Education Timeline Card -->
+          <div class="glass-card tilt-card reveal-up delay-1">
             <div class="card-shine"></div>
             <div class="card-head-inline">
               <h3>Experience &amp; Education</h3>
@@ -184,7 +184,7 @@
                   <span class="timeline-title">Data Science Intern</span>
                   <span class="timeline-date">Jun 2026 &ndash; Jul 2026 &middot; 1 mo</span>
                 </div>
-                <p class="timeline-org">Ethqan Technologies Private Limited &middot; Remote</p>
+                <p class="timeline-org">Ethqan Technologies Private Limited · Remote</p>
                 <p class="muted timeline-desc">
                   Thiruvananthapuram, Kerala, India &mdash; Applied <strong>Data Science</strong> and <strong>Data Structures</strong> principles in an industry internship setting.
                 </p>
@@ -212,185 +212,213 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- Col 1-12: Interactive Skill Matrix -->
-          <div class="glass-card bento-12 reveal-up delay-2">
-            <div class="skills-bar-head">
-              <h3>Technical &amp; Creative Stack</h3>
-              <div class="skill-group-tabs" role="group" aria-label="Highlight skill category">
-                <button type="button" class="skill-cat-btn active" data-skill-cat="all">All</button>
-                <button type="button" class="skill-cat-btn" data-skill-cat="cs">Core CS</button>
-                <button type="button" class="skill-cat-btn" data-skill-cat="web">Web &amp; DB</button>
-                <button type="button" class="skill-cat-btn" data-skill-cat="tools">Tools</button>
-              </div>
-            </div>
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">// 02. tech_stack</span>
+          <h2>Tools I reach for</h2>
+        </div>
 
-            <div class="glass-chips" id="skillChipsGrid">
-              <span class="glass-chip skill-pill" data-cat="cs">Java</span>
-              <span class="glass-chip skill-pill" data-cat="cs">Python</span>
-              <span class="glass-chip skill-pill" data-cat="cs">C</span>
-              <span class="glass-chip skill-pill" data-cat="cs">OOP</span>
-              <span class="glass-chip skill-pill" data-cat="cs">Data Structures</span>
-              <span class="glass-chip skill-pill" data-cat="cs">Algorithms</span>
-              <span class="glass-chip skill-pill" data-cat="cs">Data Science</span>
-              <span class="glass-chip skill-pill" data-cat="web">Web Development</span>
-              <span class="glass-chip skill-pill" data-cat="web">HTML5</span>
-              <span class="glass-chip skill-pill" data-cat="web">CSS3</span>
-              <span class="glass-chip skill-pill" data-cat="web">JavaScript</span>
-              <span class="glass-chip skill-pill" data-cat="web">Node.js</span>
-              <span class="glass-chip skill-pill" data-cat="web">Supabase</span>
-              <span class="glass-chip skill-pill" data-cat="web">Postgres RLS</span>
-              <span class="glass-chip skill-pill" data-cat="tools">Git &amp; GitHub</span>
-              <span class="glass-chip skill-pill" data-cat="tools">Vercel</span>
-              <span class="glass-chip skill-pill" data-cat="tools">Adobe Photoshop</span>
-              <span class="glass-chip skill-pill" data-cat="tools">Microsoft Excel</span>
-              <span class="glass-chip skill-pill" data-cat="tools">Microsoft PowerPoint</span>
+        <div class="grid-3">
+          <div class="glass-card tilt-card reveal-up">
+            <div class="card-shine"></div>
+            <h3>Languages &amp; Core CS</h3>
+            <div class="glass-chips">
+              <span class="glass-chip">Java</span>
+              <span class="glass-chip">Python</span>
+              <span class="glass-chip">C</span>
+              <span class="glass-chip">OOP</span>
+              <span class="glass-chip">Data Structures</span>
+              <span class="glass-chip">Algorithms</span>
+              <span class="glass-chip">Data Science</span>
             </div>
+          </div>
 
-            <div class="marquee-wrap" aria-hidden="true">
-              <div class="marquee-track">
-                <span>Java (OOP)</span><span>&middot;</span>
-                <span>Python</span><span>&middot;</span>
-                <span>C</span><span>&middot;</span>
-                <span>HTML5</span><span>&middot;</span>
-                <span>CSS3</span><span>&middot;</span>
-                <span>JavaScript</span><span>&middot;</span>
-                <span>Node.js</span><span>&middot;</span>
-                <span>Supabase</span><span>&middot;</span>
-                <span>Data Structures</span><span>&middot;</span>
-                <span>Algorithms</span><span>&middot;</span>
-                <span>Data Science</span><span>&middot;</span>
-                <span>GitHub</span><span>&middot;</span>
-                <span>Adobe Photoshop</span><span>&middot;</span>
-                <span>Java (OOP)</span><span>&middot;</span>
-                <span>Python</span><span>&middot;</span>
-                <span>C</span><span>&middot;</span>
-                <span>HTML5</span><span>&middot;</span>
-                <span>CSS3</span><span>&middot;</span>
-                <span>JavaScript</span><span>&middot;</span>
-                <span>Node.js</span><span>&middot;</span>
-                <span>Supabase</span><span>&middot;</span>
-                <span>Data Structures</span><span>&middot;</span>
-                <span>Algorithms</span><span>&middot;</span>
-                <span>Data Science</span><span>&middot;</span>
-                <span>GitHub</span><span>&middot;</span>
-                <span>Adobe Photoshop</span>
-              </div>
+          <div class="glass-card tilt-card reveal-up delay-1">
+            <div class="card-shine"></div>
+            <h3>Web &amp; Backend</h3>
+            <div class="glass-chips">
+              <span class="glass-chip">Web Development</span>
+              <span class="glass-chip">HTML5</span>
+              <span class="glass-chip">CSS3</span>
+              <span class="glass-chip">JavaScript</span>
+              <span class="glass-chip">Node.js</span>
+              <span class="glass-chip">Supabase</span>
+              <span class="glass-chip">Postgres RLS</span>
             </div>
+          </div>
+
+          <div class="glass-card tilt-card reveal-up delay-2">
+            <div class="card-shine"></div>
+            <h3>Tools &amp; Creative</h3>
+            <div class="glass-chips">
+              <span class="glass-chip">Git &amp; GitHub</span>
+              <span class="glass-chip">Vercel</span>
+              <span class="glass-chip">Adobe Photoshop</span>
+              <span class="glass-chip">Microsoft Excel</span>
+              <span class="glass-chip">Microsoft PowerPoint</span>
+              <span class="glass-chip">Communication</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Infinite Tech Marquee -->
+        <div class="marquee-wrap reveal-up" aria-hidden="true">
+          <div class="marquee-track">
+            <span>Java (OOP)</span><span>·</span>
+            <span>Python</span><span>·</span>
+            <span>C</span><span>·</span>
+            <span>HTML5</span><span>·</span>
+            <span>CSS3</span><span>·</span>
+            <span>JavaScript</span><span>·</span>
+            <span>Node.js</span><span>·</span>
+            <span>Supabase</span><span>·</span>
+            <span>Data Structures</span><span>·</span>
+            <span>Algorithms</span><span>·</span>
+            <span>Data Science</span><span>·</span>
+            <span>GitHub</span><span>·</span>
+            <span>Adobe Photoshop</span><span>·</span>
+            <span>Java (OOP)</span><span>·</span>
+            <span>Python</span><span>·</span>
+            <span>C</span><span>·</span>
+            <span>HTML5</span><span>·</span>
+            <span>CSS3</span><span>·</span>
+            <span>JavaScript</span><span>·</span>
+            <span>Node.js</span><span>·</span>
+            <span>Supabase</span><span>·</span>
+            <span>Data Structures</span><span>·</span>
+            <span>Algorithms</span><span>·</span>
+            <span>Data Science</span><span>·</span>
+            <span>GitHub</span><span>·</span>
+            <span>Adobe Photoshop</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= INTERACTIVE STAGE DECK PROJECTS ================= -->
+    <!-- PROJECTS -->
     <section id="projects" class="section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">// 02. interactive_stage</span>
-          <h2>Things I&rsquo;ve Built</h2>
+          <span class="section-tag">// 03. shipped_builds</span>
+          <h2>Things I’ve made</h2>
         </div>
 
-        <div class="stage-deck glass-card reveal-up">
-          <!-- Left Interactive Project Rail -->
-          <div class="stage-rail" role="tablist" aria-label="Select project">
-            <button type="button" class="stage-tab active" data-stage="padam">
-              <span class="stage-num">01</span>
-              <span class="stage-tab-meta">
-                <strong>Absolute Padam</strong>
-                <small>Vanilla JS &middot; Node.js</small>
-              </span>
-            </button>
-
-            <button type="button" class="stage-tab" data-stage="attendflow">
-              <span class="stage-num">02</span>
-              <span class="stage-tab-meta">
-                <strong>AttendFlow</strong>
-                <small>Supabase &middot; Postgres RLS</small>
-              </span>
-            </button>
-
-            <button type="button" class="stage-tab" data-stage="lab">
-              <span class="stage-num">03</span>
-              <span class="stage-tab-meta">
-                <strong>DSA &amp; Data Lab</strong>
-                <small>Java OOP &middot; Python</small>
-              </span>
-            </button>
-          </div>
-
-          <!-- Right Dynamic Stage Viewport -->
-          <div class="stage-viewport">
-            <!-- Stage 01: Absolute Padam -->
-            <div class="stage-panel active" data-stage-panel="padam">
-              <div class="browser-frame">
-                <div class="browser-bar">
-                  <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="browser-url">absolute-padam.vercel.app</span>
-                </div>
-                <div class="browser-viewport launchable-viewport" data-launch-url="https://absolute-padam.vercel.app" data-launch-title="Absolute Padam">
-                  <img src="assets/preview-padam.jpg" alt="Absolute Padam live interface preview" class="preview-img" loading="lazy" />
-                  <div class="viewport-hover-pill"><span>Preview Live App &nearr;</span></div>
-                </div>
+        <div class="projects-showcase-rows">
+          <!-- Project 01: Absolute Padam (Left Info, Right Preview) -->
+          <article class="glass-card tilt-card project-row-split reveal-up" data-category="web">
+            <div class="card-shine"></div>
+            <div class="project-row-info">
+              <div class="project-row-num">01</div>
+              <div class="project-top">
+                <span class="glass-badge-sm">Web App</span>
+                <span class="project-year">2026</span>
               </div>
-
-              <div class="stage-details">
-                <div>
-                  <h3>Absolute Padam</h3>
-                  <p class="muted">
-                    A zero-framework Vanilla JS and Node.js web app with async API integration for discovering movies, series, and anime with instant search and trailers.
-                  </p>
-                </div>
-                <div class="stage-actions">
-                  <a href="https://absolute-padam.vercel.app" target="_blank" rel="noreferrer" class="glow-btn">Live Demo &nearr;</a>
-                  <a href="https://github.com/anirudhanil19/absolute-padam" target="_blank" rel="noreferrer" class="glass-pill-btn">GitHub &nearr;</a>
-                </div>
+              <h3>Absolute Padam</h3>
+              <p class="muted">
+                A zero-framework Vanilla JS and Node.js web app with async API integration for discovering movies, series, and anime with instant search and trailers.
+              </p>
+              <div class="glass-chips">
+                <span class="glass-chip-sm">Vanilla JS</span>
+                <span class="glass-chip-sm">Node.js</span>
+                <span class="glass-chip-sm">REST APIs</span>
+                <span class="glass-chip-sm">Vercel</span>
+              </div>
+              <div class="project-links">
+                <a href="https://absolute-padam.vercel.app" target="_blank" rel="noreferrer">Live Demo &nearr;</a>
+                <a href="https://github.com/anirudhanil19/absolute-padam" target="_blank" rel="noreferrer">GitHub &nearr;</a>
               </div>
             </div>
 
-            <!-- Stage 02: AttendFlow (Sign In first, then Dashboard) -->
-            <div class="stage-panel" data-stage-panel="attendflow">
-              <div class="browser-frame">
-                <div class="browser-bar">
-                  <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="browser-url" id="attendflowUrl">absoulute-attendflow.vercel.app/</span>
-                  <div class="preview-switcher" role="group" aria-label="AttendFlow page preview">
-                    <button type="button" class="preview-tab active" data-af-view="index">Sign In</button>
-                    <button type="button" class="preview-tab" data-af-view="dashboard">Dashboard</button>
-                  </div>
-                </div>
-                <div class="browser-viewport launchable-viewport" data-launch-url="https://absoulute-attendflow.vercel.app/" data-launch-title="AttendFlow">
-                  <img src="assets/preview-attendflow-index.jpg" alt="AttendFlow Sign In Page Preview" class="preview-img active-shot" id="afIndexShot" loading="lazy" />
-                  <img src="assets/preview-attendflow-dashboard.jpg" alt="AttendFlow Dashboard Preview" class="preview-img" id="afDashShot" loading="lazy" />
-                  <div class="viewport-hover-pill"><span>Preview Live App &nearr;</span></div>
+            <div class="browser-frame project-row-media">
+              <div class="browser-bar">
+                <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="browser-url">absolute-padam.vercel.app</span>
+              </div>
+              <div class="browser-viewport launchable-viewport" data-launch-url="https://absolute-padam.vercel.app" data-launch-title="Absolute Padam">
+                <img src="assets/preview-padam.jpg" alt="Absolute Padam live interface preview" class="preview-img" loading="lazy" />
+                <div class="viewport-hover-pill"><span>Preview Live App &nearr;</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: AttendFlow (Left Preview with Sign In / Dashboard Switcher, Right Info) -->
+          <article class="glass-card tilt-card project-row-split is-reversed reveal-up delay-1" data-category="web">
+            <div class="card-shine"></div>
+            <div class="browser-frame project-row-media">
+              <div class="browser-bar">
+                <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="browser-url" id="attendflowUrl">absoulute-attendflow.vercel.app/</span>
+                <div class="preview-switcher" role="group" aria-label="AttendFlow page preview">
+                  <button type="button" class="preview-tab active" data-af-view="index">Sign In</button>
+                  <button type="button" class="preview-tab" data-af-view="dashboard">Dashboard</button>
                 </div>
               </div>
-
-              <div class="stage-details">
-                <div>
-                  <h3>AttendFlow</h3>
-                  <p class="muted">
-                    A static HTML/CSS/JS and Supabase (Auth + Postgres RLS) web app for real-time check-in/out attendance tracking, 75% goal prediction, and role-based dashboards.
-                  </p>
-                </div>
-                <div class="stage-actions">
-                  <a href="https://absoulute-attendflow.vercel.app/" target="_blank" rel="noreferrer" class="glow-btn">Live Demo &nearr;</a>
-                  <a href="https://github.com/anirudhanil19/AttendFlow" target="_blank" rel="noreferrer" class="glass-pill-btn">GitHub &nearr;</a>
-                </div>
+              <div class="browser-viewport launchable-viewport" data-launch-url="https://absoulute-attendflow.vercel.app/" data-launch-title="AttendFlow">
+                <img src="assets/preview-attendflow-index.jpg" alt="AttendFlow Sign In Page Preview" class="preview-img active-shot" id="afIndexShot" loading="lazy" />
+                <img src="assets/preview-attendflow-dashboard.jpg" alt="AttendFlow Dashboard Preview" class="preview-img" id="afDashShot" loading="lazy" />
+                <div class="viewport-hover-pill"><span>Preview Live App &nearr;</span></div>
               </div>
             </div>
 
-            <!-- Stage 03: Interactive Code Lab + Live Binary Search Visualizer -->
-            <div class="stage-panel" data-stage-panel="lab">
-              <div class="ide-window-inline">
-                <div class="ide-topbar">
-                  <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="ide-tabs">
-                    <button type="button" class="snippet-tab active" data-snippet="java">BinarySearch.java</button>
-                    <button type="button" class="snippet-tab" data-snippet="python">metrics_prep.py</button>
-                  </div>
-                  <button type="button" id="runAlgoDemo" class="preview-tab active">Run Search &#9654;</button>
+            <div class="project-row-info">
+              <div class="project-row-num">02</div>
+              <div class="project-top">
+                <span class="glass-badge-sm">Full-Stack</span>
+                <span class="project-year">2026</span>
+              </div>
+              <h3>AttendFlow</h3>
+              <p class="muted">
+                A static HTML/CSS/JS and Supabase (Auth + Postgres RLS) web app for real-time check-in/out attendance tracking, 75% goal prediction, and role-based dashboards.
+              </p>
+              <div class="glass-chips">
+                <span class="glass-chip-sm">JavaScript</span>
+                <span class="glass-chip-sm">Supabase</span>
+                <span class="glass-chip-sm">Postgres RLS</span>
+                <span class="glass-chip-sm">Vercel</span>
+              </div>
+              <div class="project-links">
+                <a href="https://absoulute-attendflow.vercel.app/" target="_blank" rel="noreferrer">Live Demo &nearr;</a>
+                <a href="https://github.com/anirudhanil19/AttendFlow" target="_blank" rel="noreferrer">GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: Interactive Code Lab (Left Info, Right Terminal) -->
+          <article class="glass-card tilt-card project-row-split reveal-up delay-2" data-category="systems">
+            <div class="card-shine"></div>
+            <div class="project-row-info">
+              <div class="project-row-num">03</div>
+              <div class="project-top">
+                <span class="glass-badge-sm">CS &amp; Algorithms</span>
+                <span class="project-year">2025 &ndash; 2026</span>
+              </div>
+              <h3>DSA, Java OOP &amp; Data Science Lab</h3>
+              <p class="muted">
+                Core computer science implementations spanning Object-Oriented Programming in Java, classic searching &amp; sorting algorithms in C/Python, and data workflows from my Ethqan Technologies internship.
+              </p>
+              <div class="glass-chips">
+                <span class="glass-chip-sm">Java (OOP)</span>
+                <span class="glass-chip-sm">Python</span>
+                <span class="glass-chip-sm">C</span>
+                <span class="glass-chip-sm">Data Structures</span>
+              </div>
+            </div>
+
+            <div class="ide-window-inline project-row-media">
+              <div class="ide-topbar">
+                <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="ide-tabs">
+                  <button type="button" class="snippet-tab active" data-snippet="java">BinarySearch.java</button>
+                  <button type="button" class="snippet-tab" data-snippet="python">metrics_prep.py</button>
                 </div>
-                <pre class="ide-code snippet-pane active" data-snippet-pane="java"><code><span class="tok-kw">public static int</span> <span class="tok-fn">binarySearch</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span> target) {
+              </div>
+              <pre class="ide-code snippet-pane active" data-snippet-pane="java"><code><span class="tok-kw">public static int</span> <span class="tok-fn">binarySearch</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span> target) {
   <span class="tok-kw">int</span> low = <span class="tok-num">0</span>, high = arr.length - <span class="tok-num">1</span>;
   <span class="tok-kw">while</span> (low &lt;= high) {
     <span class="tok-kw">int</span> mid = low + (high - low) / <span class="tok-num">2</span>;
@@ -400,37 +428,13 @@
   }
   <span class="tok-kw">return</span> -<span class="tok-num">1</span>;
 }</code></pre>
-                <pre class="ide-code snippet-pane" data-snippet-pane="python"><code><span class="tok-kw">def</span> <span class="tok-fn">summarize_attendance</span>(records):
+              <pre class="ide-code snippet-pane" data-snippet-pane="python"><code><span class="tok-kw">def</span> <span class="tok-fn">summarize_attendance</span>(records):
   present = <span class="tok-fn">sum</span>(<span class="tok-num">1</span> <span class="tok-kw">for</span> r <span class="tok-kw">in</span> records <span class="tok-kw">if</span> r[<span class="tok-str">"status"</span>] == <span class="tok-str">"P"</span>)
   total = <span class="tok-fn">len</span>(records)
   pct = (present / total * <span class="tok-num">100</span>) <span class="tok-kw">if</span> total <span class="tok-kw">else</span> <span class="tok-num">0.0</span>
   <span class="tok-kw">return</span> {<span class="tok-str">"present"</span>: present, <span class="tok-str">"rate"</span>: <span class="tok-fn">round</span>(pct, <span class="tok-num">2</span>)}</code></pre>
-
-                <!-- Live Binary Search Step Visualizer -->
-                <div class="algo-visualizer">
-                  <div class="algo-cells" id="algoCells">
-                    <span class="algo-cell">4</span>
-                    <span class="algo-cell">11</span>
-                    <span class="algo-cell">19</span>
-                    <span class="algo-cell">27</span>
-                    <span class="algo-cell">35</span>
-                    <span class="algo-cell">42</span>
-                    <span class="algo-cell">58</span>
-                  </div>
-                  <p class="algo-status" id="algoStatus">Target: 35 &mdash; Click "Run Search" to step through O(log n)</p>
-                </div>
-              </div>
-
-              <div class="stage-details">
-                <div>
-                  <h3>DSA, Java OOP &amp; Data Science Lab</h3>
-                  <p class="muted">
-                    Core computer science implementations spanning Object-Oriented Programming in Java, classic searching &amp; sorting algorithms in C/Python, and analytical workflows from Ethqan Technologies.
-                  </p>
-                </div>
-              </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -440,8 +444,8 @@
       <div class="container">
         <div class="glass-card contact-glass reveal-up">
           <div class="card-shine"></div>
-          <span class="section-tag">// 03. connect()</span>
-          <h2>Let&rsquo;s Build Together</h2>
+          <span class="section-tag">// 04. connect()</span>
+          <h2>Let's Build Together</h2>
           <p class="muted contact-desc">
             Open to internships, student collaborations, and entry-level software engineering opportunities.
           </p>
@@ -459,30 +463,10 @@
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span>&copy; <span id="year"></span> Anirudh Anil</span>
-      <span><a href="mailto:anirudhanil2006@gmail.com">anirudhanil2006@gmail.com</a> &middot; <a href="tel:+919048379220">+91 9048379220</a></span>
+      <span>© <span id="year"></span> Anirudh Anil</span>
+      <span><a href="mailto:anirudhanil2006@gmail.com">anirudhanil2006@gmail.com</a> · <a href="tel:+919048379220">+91 9048379220</a></span>
     </div>
   </footer>
-
-  <!-- ================= COMMAND PALETTE (CTRL+K) ================= -->
-  <div class="modal-backdrop" id="cmdModal" aria-hidden="true">
-    <div class="glass-card cmd-panel" role="dialog" aria-modal="true" aria-label="Command Palette">
-      <div class="cmd-input-row">
-        <span class="cmd-prompt">&gt;</span>
-        <input type="text" id="cmdInput" placeholder="Jump to section, open resume, toggle theme..." autocomplete="off" />
-        <button type="button" id="closeCmdModal" class="minimal-close-btn" aria-label="Close command palette">&times;</button>
-      </div>
-      <div class="cmd-list" id="cmdList">
-        <button type="button" class="cmd-item" data-cmd="scroll:#bento"><span>Jump to Profile &amp; Experience</span><kbd>01</kbd></button>
-        <button type="button" class="cmd-item" data-cmd="scroll:#projects"><span>Jump to Interactive Project Stage</span><kbd>02</kbd></button>
-        <button type="button" class="cmd-item" data-cmd="resume"><span>Open Resume Preview</span><kbd>PDF</kbd></button>
-        <button type="button" class="cmd-item" data-cmd="theme"><span>Toggle Dark / Light Theme</span><kbd>UI</kbd></button>
-        <button type="button" class="cmd-item" data-cmd="copy:anirudhanil2006@gmail.com"><span>Copy Email (anirudhanil2006@gmail.com)</span><kbd>CPY</kbd></button>
-        <button type="button" class="cmd-item" data-cmd="link:https://github.com/anirudhanil19"><span>Open GitHub (@anirudhanil19)</span><kbd>&nearr;</kbd></button>
-        <button type="button" class="cmd-item" data-cmd="link:https://www.linkedin.com/in/anirudh-anil-052566332/"><span>Open LinkedIn Profile</span><kbd>&nearr;</kbd></button>
-      </div>
-    </div>
-  </div>
 
   <!-- ================= MINIMAL RESUME PREVIEW MODAL ================= -->
   <div class="modal-backdrop" id="resumeModal" aria-hidden="true">
@@ -549,3 +533,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+

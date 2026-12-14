@@ -81,15 +81,15 @@
 <rect x="672" y="177" width="4" height="36" fill="#c084fc"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.45;.5;1" dur="1.2s" repeatCount="indefinite"/></rect>
 <!-- Details Glitching In & Out with Red Glyphs -->
 <g font-family="Consolas,Monaco,monospace" font-size="14" letter-spacing="2" text-anchor="middle">
-  <text x="500" y="245" fill="#a855f7" opacity="0" filter="url(#glow)">3RD YEAR B.TECH  /  COMPUTER SCIENCE
+  <text x="500" y="245" fill="#a855f7" opacity="0" filter="url(#glow)">3RD YEAR B.E.  /  COMPUTER SCIENCE
     <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; 3 0; -4 1; 3 -1; -2 0; 0 0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;0.8;0.2;0.85;0.3;0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
   </text>
-  <text x="500" y="245" fill="#d8b4fe">3RD YEAR B.TECH  /  COMPUTER SCIENCE
+  <text x="500" y="245" fill="#d8b4fe">3RD YEAR B.E.  /  COMPUTER SCIENCE
     <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; -2 0; 3 0; -2 -1; 1 0; 0 0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="1;1;0.1;0.8;0.05;0.75;1" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
   </text>
-  <text x="500" y="245" fill="#c084fc" filter="url(#glow)" opacity="0">3RD Y34R B.T3CH  /  C0MPUT3R SC!3NC3
+  <text x="500" y="245" fill="#c084fc" filter="url(#glow)" opacity="0">3RD Y34R B.E.  /  C0MPUT3R SC!3NC3
     <animateTransform attributeName="transform" type="translate" values="0 0; 0 0; -4 0; 4 0; -3 0; 2 0; 0 0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;0.9;0.15;0.95;0.2;0" keyTimes="0;0.80;0.84;0.88;0.92;0.96;1" dur="5.5s" repeatCount="indefinite"/>
   </text>
