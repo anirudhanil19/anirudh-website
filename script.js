@@ -140,10 +140,55 @@ setInterval(() => {
   glitchToText(roles[roleIdx]);
 }, 4000);
 
-// ================= NAVBAR SCROLL STATE =================
+// ================= NAVBAR SCROLL STATE, PROGRESS BAR & SLIDING PILL =================
 const navbar = document.getElementById("navbar");
+const scrollProgress = document.getElementById("scrollProgress");
+const navLinksWrap = document.getElementById("navLinks");
+const navPill = document.getElementById("navPillIndicator");
+
 window.addEventListener("scroll", () => {
-  navbar.classList.toggle("scrolled", window.scrollY > 24);
+  const y = window.scrollY;
+  navbar.classList.toggle("scrolled", y > 24);
+  if (scrollProgress) {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
+    scrollProgress.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
+  }
+}, { passive: true });
+
+if (navLinksWrap && navPill) {
+  navLinksWrap.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("pointerenter", () => {
+      navPill.style.opacity = "1";
+      navPill.style.width = `${link.offsetWidth}px`;
+      navPill.style.transform = `translateX(${link.offsetLeft}px)`;
+    });
+  });
+  navLinksWrap.addEventListener("pointerleave", () => {
+    navPill.style.opacity = "0";
+  });
+}
+
+// ================= SUBTLE MAGNETIC BUTTONS =================
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+    btn.addEventListener("pointermove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+      btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    });
+    btn.addEventListener("pointerleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
+
+// ================= STAGGERED CHIP WAVE REVEAL =================
+document.querySelectorAll(".glass-card").forEach((card) => {
+  card.querySelectorAll(".glass-chip, .glass-chip-sm").forEach((chip, idx) => {
+    chip.style.transitionDelay = `${0.08 + idx * 0.04}s`;
+  });
 });
 
 // ================= LIGHT / DARK THEME TOGGLE =================
@@ -315,7 +360,7 @@ if (hangingId && idCard) {
               window.addEventListener("deviceorientation", handleOrientation, { passive: true });
             }
           })
-          .catch(() => {});
+          .catch(() => { });
       };
       window.addEventListener("touchstart", requestGyro, { once: true, passive: true });
     } else if ("DeviceOrientationEvent" in window) {

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ================= DYNAMIC LIQUID AURORA BACKGROUND ================= -->
   <div class="liquid-canvas" aria-hidden="true">
@@ -27,7 +28,8 @@
         <span class="brand-name">Anirudh Anil</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <span class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></span>
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
@@ -36,10 +38,10 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" id="themeToggle" class="glass-pill-btn" aria-label="Toggle light or dark theme" title="Switch theme">
+        <button type="button" id="themeToggle" class="glass-pill-btn magnetic-btn" aria-label="Toggle light or dark theme" title="Switch theme">
           Light
         </button>
-        <button type="button" id="openResumeNav" class="glow-btn">
+        <button type="button" id="openResumeNav" class="glow-btn magnetic-btn">
           Resume
         </button>
       </div>
@@ -103,8 +105,8 @@
         </p>
 
         <div class="hero-actions reveal-up delay-3">
-          <a href="#projects" class="glow-btn btn-lg">Explore Work</a>
-          <button type="button" id="openResumeHero" class="glass-pill-btn btn-lg">View Resume</button>
+          <a href="#projects" class="glow-btn btn-lg magnetic-btn">Explore Work</a>
+          <button type="button" id="openResumeHero" class="glass-pill-btn btn-lg magnetic-btn">View Resume</button>
         </div>
       </div>
     </section>
@@ -333,9 +335,9 @@
           </p>
 
           <div class="contact-actions">
-            <a href="https://www.linkedin.com/in/anirudh-anil-052566332/" target="_blank" rel="noreferrer" class="glow-btn btn-lg">LinkedIn ↗</a>
-            <a href="https://github.com/anirudhanil19" target="_blank" rel="noreferrer" class="glass-pill-btn btn-lg">GitHub ↗</a>
-            <button type="button" id="openResumeContact" class="glass-pill-btn btn-lg">Resume</button>
+            <a href="https://www.linkedin.com/in/anirudh-anil-052566332/" target="_blank" rel="noreferrer" class="glow-btn btn-lg magnetic-btn">LinkedIn ↗</a>
+            <a href="https://github.com/anirudhanil19" target="_blank" rel="noreferrer" class="glass-pill-btn btn-lg magnetic-btn">GitHub ↗</a>
+            <button type="button" id="openResumeContact" class="glass-pill-btn btn-lg magnetic-btn">Resume</button>
           </div>
         </div>
       </div>
