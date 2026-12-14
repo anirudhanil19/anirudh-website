@@ -484,15 +484,6 @@ section .glass-pill-btn {
   gap: 0.9rem;
 }
 
-.hero-availability {
-  margin-top: 1.65rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-  opacity: 0.78;
-}
-
 /* ================= HANGING FROSTED ID CARD (TOP RIGHT) ================= */
 .hanging-id-wrapper {
   position: absolute;
