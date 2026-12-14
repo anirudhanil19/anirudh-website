@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anirudh Anil &mdash; Developer &amp; CS Portfolio</title>
+  <title>Anirudh Anil — Liquid Glass Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="description" content="Portfolio of Anirudh Anil, B.E. Computer Science &amp; Engineering student at Noorul Islam Centre for Higher Education and Data Science Intern." />
+  <meta name="description" content="Portfolio of Anirudh Anil, Computer Science student at Noorul Islam Center for Higher Education, based in Kozhikode, Kerala, India." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ================= DYNAMIC LIQUID AURORA BACKGROUND ================= -->
   <div class="liquid-canvas" aria-hidden="true">
@@ -25,23 +24,22 @@
   <div class="nav-dock">
     <header class="glass-nav" id="navbar">
       <a href="#home" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-name">Anirudh Anil</span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <span class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></span>
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#projects">Work</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Connect</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" id="themeToggle" class="glass-pill-btn nav-theme-btn" aria-label="Toggle light or dark theme" title="Switch theme">
+        <button type="button" id="themeToggle" class="glass-pill-btn" aria-label="Toggle light or dark theme" title="Switch theme">
           Light
         </button>
-        <button type="button" id="openResumeNav" class="nav-resume-btn magnetic-btn">
+        <button type="button" id="openResumeNav" class="glow-btn">
           Resume
         </button>
       </div>
@@ -54,12 +52,16 @@
     <section id="home" class="hero">
       <!-- Hanging Frosted Glass ID Card from Top Right -->
       <aside class="hanging-id-wrapper" id="hangingId" aria-label="Developer ID Card">
+        <!-- Black Lanyard Strap ("Black valli") -->
         <div class="lanyard-strap" aria-hidden="true"></div>
+
+        <!-- Realistic Metal Clasp -->
         <div class="lanyard-clasp" aria-hidden="true">
           <span class="clasp-ring"></span>
           <span class="clasp-hook"></span>
         </div>
 
+        <!-- Frosted Glass Badge Card -->
         <div class="id-card" id="idCard">
           <div class="id-grommet" aria-hidden="true"></div>
 
@@ -74,7 +76,7 @@
 
           <p class="id-role-italic">Developer · BE CSE</p>
           <h2 class="id-name-stacked">Anirudh Anil</h2>
-          <p class="id-college">Noorul Islam Centre for Higher Education</p>
+          <p class="id-college">Noorul Islam Center for Higher Education</p>
 
           <div class="id-bottom-row">
             <div class="id-bottom-pill">
@@ -86,129 +88,99 @@
         </div>
       </aside>
 
-      <div class="hero-mood-bg" id="heroMoodBg" aria-hidden="true"></div>
-
       <div class="container hero-inner">
         <div class="glass-badge reveal-up">
           <span class="live-dot"></span>
-          <span>B.E. Computer Science &middot; Noorul Islam Centre for Higher Education</span>
+          <span>3rd Year Computer Science Student · Noorul Islam Center for Higher Education</span>
         </div>
 
         <h1 class="hero-title reveal-up delay-1">
-          <span class="hero-slogan-top" id="heroSloganTop">Code, Data &amp;</span>
-          <span class="hero-dynamic serif-italic liquid-gradient-text" id="heroRole" data-text="Liquid Interfaces.">Liquid Interfaces.</span>
+          <span class="hero-dynamic" id="heroRole" data-text="Computer Science Student">Computer Science Student</span>
         </h1>
 
-        <div class="hero-actions reveal-up delay-2">
-          <a href="#projects" class="glow-btn btn-lg magnetic-btn">View Projects</a>
-          <button type="button" id="openResumeHero" class="glass-pill-btn btn-lg magnetic-btn">Resume</button>
+        <p class="hero-subtitle reveal-up delay-2">
+          Computer Science undergraduate blending clean engineering fundamentals with expressive, modern interfaces.
+        </p>
+
+        <div class="hero-actions reveal-up delay-3">
+          <a href="#projects" class="glow-btn btn-lg">Explore Work</a>
+          <button type="button" id="openResumeHero" class="glass-pill-btn btn-lg">View Resume</button>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT & EXPERIENCE (CODE-THEMED IDE + TIMELINE) -->
+    <!-- ABOUT -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">01 &mdash; ABOUT &amp; EXPERIENCE</span>
-          <h2>Background &amp; Experience</h2>
+          <span class="section-tag">About</span>
+          <h2>Background &amp; Education</h2>
         </div>
 
         <div class="grid-2">
-          <!-- Interactive IDE Code Card -->
-          <div class="glass-card ide-card tilt-card reveal-up">
+          <div class="glass-card tilt-card reveal-up">
             <div class="card-shine"></div>
-            <div class="ide-topbar">
-              <div class="ide-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="ide-tabs" role="tablist" aria-label="Profile code files">
-                <button type="button" class="ide-tab active" data-ide-tab="profile">profile.ts</button>
-                <button type="button" class="ide-tab" data-ide-tab="edu">education.json</button>
-              </div>
-            </div>
-
-            <div class="ide-pane active" data-ide-pane="profile">
-              <pre class="ide-code"><code><span class="tok-kw">const</span> <span class="tok-var">anirudh</span> = {
-  <span class="tok-key">role</span>: <span class="tok-str">"3rd Year B.E. CSE Student"</span>,
-  <span class="tok-key">campus</span>: <span class="tok-str">"NICHE, Kanyakumari"</span>,
-  <span class="tok-key">hometown</span>: <span class="tok-str">"Kozhikode, Kerala"</span>,
-  <span class="tok-key">focus</span>: [<span class="tok-str">"Web Dev"</span>, <span class="tok-str">"Java OOP"</span>, <span class="tok-str">"Data Science"</span>],
-  <span class="tok-key">openTo</span>: <span class="tok-str">"Internships &amp; Collaborations"</span>
-};</code></pre>
-              <p class="ide-typewriter" id="typewriterLine" data-text="> Building clean interfaces · Writing dependable logic · Shipping complete apps."></p>
-            </div>
-
-            <div class="ide-pane" data-ide-pane="edu">
-              <pre class="ide-code"><code>{
-  <span class="tok-key">"degree"</span>: <span class="tok-str">"B.E. Computer Science &amp; Engineering"</span>,
-  <span class="tok-key">"university"</span>: <span class="tok-str">"Noorul Islam Centre for Higher Education"</span>,
-  <span class="tok-key">"batch"</span>: <span class="tok-str">"2024 &ndash; 2028"</span>,
-  <span class="tok-key">"schooling"</span>: <span class="tok-str">"Devagiri CMI Public School, Calicut (2024)"</span>
-}</code></pre>
-            </div>
-
-            <!-- Animated Count-Up Metrics -->
-            <div class="ide-metrics">
-              <div class="metric-box">
-                <span class="metric-num" data-count="2" data-suffix="+">0</span>
-                <span class="metric-label">Live Web Apps</span>
-              </div>
-              <div class="metric-box">
-                <span class="metric-num" data-count="14" data-suffix="+">0</span>
-                <span class="metric-label">Core Skills</span>
-              </div>
-              <div class="metric-box">
-                <span class="metric-num" data-count="2028" data-suffix="">0</span>
-                <span class="metric-label">B.E. Class</span>
-              </div>
-            </div>
+            <h3>Who I Am</h3>
+            <p class="muted">
+              I'm <strong>Anirudh Anil</strong>, a Computer Science and Engineering student at <strong>Noorul Islam Centre for Higher Education</strong>, Kanyakumari, with a strong foundation in <strong>Java (OOP)</strong>, <strong>Computer Architecture</strong>, and <strong>Digital Design</strong>. Originally from Kozhikode, Kerala, I focus on developing efficient software solutions and applying core computational principles to technical projects.
+            </p>
           </div>
 
-          <!-- Experience & Education Timeline Card -->
           <div class="glass-card tilt-card reveal-up delay-1">
             <div class="card-shine"></div>
-            <div class="card-head-inline">
-              <h3>Experience &amp; Education</h3>
-              <span class="glass-badge-sm">Verified</span>
-            </div>
-
-            <div class="timeline">
-              <div class="timeline-item">
-                <span class="timeline-dot active-dot"></span>
-                <div class="timeline-meta">
-                  <span class="timeline-title">Data Science Intern</span>
-                  <span class="timeline-date">Jun 2026 &ndash; Jul 2026 &middot; 1 mo</span>
-                </div>
-                <p class="timeline-org">Ethqan Technologies Private Limited · Remote</p>
-                <p class="muted timeline-desc">
-                  Thiruvananthapuram, Kerala, India &mdash; Applied <strong>Data Science</strong> and <strong>Data Structures</strong> principles in an industry internship setting.
-                </p>
-              </div>
-
-              <div class="timeline-item">
-                <span class="timeline-dot"></span>
-                <div class="timeline-meta">
-                  <span class="timeline-title">B.E. Computer Science &amp; Engineering</span>
-                  <span class="timeline-date">2024 &ndash; 2028</span>
-                </div>
-                <p class="timeline-org">Noorul Islam Centre for Higher Education, Kanyakumari</p>
-                <p class="muted timeline-desc">
-                  Currently pursuing the 3rd year of the B.E. Computer Science &amp; Engineering program.
-                </p>
-              </div>
-
-              <div class="timeline-item">
-                <span class="timeline-dot"></span>
-                <div class="timeline-meta">
-                  <span class="timeline-title">Higher Secondary Education</span>
-                  <span class="timeline-date">2024</span>
-                </div>
-                <p class="timeline-org">Devagiri CMI Public School, Kozhikode</p>
-              </div>
-            </div>
+            <h3>Academic Snapshot</h3>
+            <ul class="meta-list">
+              <li>
+                <span class="meta-key">Degree</span>
+                <span class="meta-val">B.E. Computer Science &amp; Engineering (2024 – 2028)</span>
+              </li>
+              <li>
+                <span class="meta-key">University</span>
+                <span class="meta-val">Noorul Islam Centre for Higher Education, Kanyakumari</span>
+              </li>
+              <li>
+                <span class="meta-key">Schooling</span>
+                <span class="meta-val">Devagiri CMI Public School, Calicut (2024)</span>
+              </li>
+              <li>
+                <span class="meta-key">Hometown</span>
+                <span class="meta-val">Kozhikode, Kerala 673008</span>
+              </li>
+            </ul>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">Experience</span>
+          <h2>Industry &amp; Internships</h2>
+        </div>
+
+        <article class="glass-card tilt-card exp-card reveal-up">
+          <div class="card-shine"></div>
+          <div class="exp-header">
+            <div>
+              <h3>Data Science Intern</h3>
+              <p class="exp-company">Ethqan Technologies Private Limited &middot; Internship</p>
+            </div>
+            <div class="exp-meta">
+              <span class="glass-badge-sm">Jun 2026 &ndash; Jul 2026 &middot; 1 mo</span>
+              <span class="exp-location">Thiruvananthapuram, Kerala, India &middot; Remote</span>
+            </div>
+          </div>
+          <p class="muted">
+            Completed a 1-month remote Data Science internship focused on structured data workflows, preprocessing, exploratory analysis, and applying core Data Structures in Python.
+          </p>
+          <div class="glass-chips" style="margin-top: 1rem;">
+            <span class="glass-chip-sm">Data Science</span>
+            <span class="glass-chip-sm">Data Structures</span>
+            <span class="glass-chip-sm">Python</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -216,82 +188,45 @@
     <section id="skills" class="section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">02 &mdash; SKILLS</span>
-          <h2>Skills &amp; Technologies</h2>
+          <span class="section-tag">Skills</span>
+          <h2>Tools &amp; Technologies</h2>
         </div>
 
         <div class="grid-3">
           <div class="glass-card tilt-card reveal-up">
             <div class="card-shine"></div>
-            <h3>Languages &amp; Core CS</h3>
+            <h3>Core CS &amp; Coding</h3>
             <div class="glass-chips">
-              <span class="glass-chip">Java</span>
-              <span class="glass-chip">Python</span>
-              <span class="glass-chip">C</span>
-              <span class="glass-chip">OOP</span>
-              <span class="glass-chip">Data Structures</span>
-              <span class="glass-chip">Algorithms</span>
-              <span class="glass-chip">Data Science</span>
+              <span class="glass-chip">Java (OOP)</span>
+              <span class="glass-chip">Computer Architecture</span>
+              <span class="glass-chip">Digital Design</span>
+              <span class="glass-chip">Coding</span>
+              <span class="glass-chip">Vanilla JS</span>
             </div>
           </div>
 
           <div class="glass-card tilt-card reveal-up delay-1">
             <div class="card-shine"></div>
-            <h3>Web &amp; Backend</h3>
+            <h3>Web &amp; Tools</h3>
             <div class="glass-chips">
-              <span class="glass-chip">Web Development</span>
               <span class="glass-chip">HTML5</span>
               <span class="glass-chip">CSS3</span>
-              <span class="glass-chip">JavaScript</span>
               <span class="glass-chip">Node.js</span>
-              <span class="glass-chip">Supabase</span>
-              <span class="glass-chip">Postgres RLS</span>
+              <span class="glass-chip">MS Excel</span>
+              <span class="glass-chip">Git &amp; GitHub</span>
             </div>
           </div>
 
           <div class="glass-card tilt-card reveal-up delay-2">
             <div class="card-shine"></div>
-            <h3>Tools &amp; Creative</h3>
+            <h3>Strengths &amp; Creative</h3>
             <div class="glass-chips">
-              <span class="glass-chip">Git &amp; GitHub</span>
-              <span class="glass-chip">Vercel</span>
-              <span class="glass-chip">Adobe Photoshop</span>
-              <span class="glass-chip">Microsoft Excel</span>
-              <span class="glass-chip">Microsoft PowerPoint</span>
+              <span class="glass-chip">Research</span>
+              <span class="glass-chip">Documenting &amp; Reporting</span>
+              <span class="glass-chip">Photography</span>
               <span class="glass-chip">Communication</span>
+              <span class="glass-chip">Adaptability</span>
             </div>
-          </div>
-        </div>
-
-        <!-- Subtle Infinite Tech Marquee -->
-        <div class="marquee-wrap reveal-up" aria-hidden="true">
-          <div class="marquee-track">
-            <span>Java (OOP)</span><span>·</span>
-            <span>Python</span><span>·</span>
-            <span>C</span><span>·</span>
-            <span>HTML5</span><span>·</span>
-            <span>CSS3</span><span>·</span>
-            <span>JavaScript</span><span>·</span>
-            <span>Node.js</span><span>·</span>
-            <span>Supabase</span><span>·</span>
-            <span>Data Structures</span><span>·</span>
-            <span>Algorithms</span><span>·</span>
-            <span>Data Science</span><span>·</span>
-            <span>GitHub</span><span>·</span>
-            <span>Adobe Photoshop</span><span>·</span>
-            <span>Java (OOP)</span><span>·</span>
-            <span>Python</span><span>·</span>
-            <span>C</span><span>·</span>
-            <span>HTML5</span><span>·</span>
-            <span>CSS3</span><span>·</span>
-            <span>JavaScript</span><span>·</span>
-            <span>Node.js</span><span>·</span>
-            <span>Supabase</span><span>·</span>
-            <span>Data Structures</span><span>·</span>
-            <span>Algorithms</span><span>·</span>
-            <span>Data Science</span><span>·</span>
-            <span>GitHub</span><span>·</span>
-            <span>Adobe Photoshop</span>
           </div>
         </div>
       </div>
@@ -301,16 +236,15 @@
     <section id="projects" class="section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-tag">03 &mdash; SELECTED WORK</span>
-          <h2>Projects &amp; Live Previews</h2>
+          <span class="section-tag">Projects</span>
+          <h2>Selected Work &amp; Live Previews</h2>
         </div>
 
         <div class="projects-showcase-rows">
-          <!-- Project 01: Absolute Padam (Left Info, Right Preview) -->
+          <!-- Project 01: Absolute Padam -->
           <article class="glass-card tilt-card project-row-split reveal-up" data-category="web">
             <div class="card-shine"></div>
             <div class="project-row-info">
-              <div class="project-row-num">01</div>
               <div class="project-top">
                 <span class="glass-badge-sm">Web App</span>
                 <span class="project-year">2026</span>
@@ -333,7 +267,7 @@
 
             <div class="browser-frame project-row-media">
               <div class="browser-bar">
-                <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                 <span class="browser-url">absolute-padam.vercel.app</span>
               </div>
               <div class="browser-viewport launchable-viewport" data-launch-url="https://absolute-padam.vercel.app" data-launch-title="Absolute Padam">
@@ -343,12 +277,12 @@
             </div>
           </article>
 
-          <!-- Project 02: AttendFlow (Left Preview with Sign In / Dashboard Switcher, Right Info) -->
+          <!-- Project 02: AttendFlow -->
           <article class="glass-card tilt-card project-row-split is-reversed reveal-up delay-1" data-category="web">
             <div class="card-shine"></div>
             <div class="browser-frame project-row-media">
               <div class="browser-bar">
-                <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                 <span class="browser-url" id="attendflowUrl">absoulute-attendflow.vercel.app/</span>
                 <div class="preview-switcher" role="group" aria-label="AttendFlow page preview">
                   <button type="button" class="preview-tab active" data-af-view="index">Sign In</button>
@@ -363,7 +297,6 @@
             </div>
 
             <div class="project-row-info">
-              <div class="project-row-num">02</div>
               <div class="project-top">
                 <span class="glass-badge-sm">Full-Stack</span>
                 <span class="project-year">2026</span>
@@ -384,53 +317,6 @@
               </div>
             </div>
           </article>
-
-          <!-- Project 03: Interactive Code Lab (Left Info, Right Terminal) -->
-          <article class="glass-card tilt-card project-row-split reveal-up delay-2" data-category="systems">
-            <div class="card-shine"></div>
-            <div class="project-row-info">
-              <div class="project-row-num">03</div>
-              <div class="project-top">
-                <span class="glass-badge-sm">CS &amp; Algorithms</span>
-                <span class="project-year">2025 &ndash; 2026</span>
-              </div>
-              <h3>DSA, Java OOP &amp; Data Science Lab</h3>
-              <p class="muted">
-                Core computer science implementations spanning Object-Oriented Programming in Java, classic searching &amp; sorting algorithms in C/Python, and data workflows from my Ethqan Technologies internship.
-              </p>
-              <div class="glass-chips">
-                <span class="glass-chip-sm">Java (OOP)</span>
-                <span class="glass-chip-sm">Python</span>
-                <span class="glass-chip-sm">C</span>
-                <span class="glass-chip-sm">Data Structures</span>
-              </div>
-            </div>
-
-            <div class="ide-window-inline project-row-media">
-              <div class="ide-topbar">
-                <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="ide-tabs">
-                  <button type="button" class="snippet-tab active" data-snippet="java">BinarySearch.java</button>
-                  <button type="button" class="snippet-tab" data-snippet="python">metrics_prep.py</button>
-                </div>
-              </div>
-              <pre class="ide-code snippet-pane active" data-snippet-pane="java"><code><span class="tok-kw">public static int</span> <span class="tok-fn">binarySearch</span>(<span class="tok-kw">int</span>[] arr, <span class="tok-kw">int</span> target) {
-  <span class="tok-kw">int</span> low = <span class="tok-num">0</span>, high = arr.length - <span class="tok-num">1</span>;
-  <span class="tok-kw">while</span> (low &lt;= high) {
-    <span class="tok-kw">int</span> mid = low + (high - low) / <span class="tok-num">2</span>;
-    <span class="tok-kw">if</span> (arr[mid] == target) <span class="tok-kw">return</span> mid;
-    <span class="tok-kw">if</span> (arr[mid] &lt; target) low = mid + <span class="tok-num">1</span>;
-    <span class="tok-kw">else</span> high = mid - <span class="tok-num">1</span>;
-  }
-  <span class="tok-kw">return</span> -<span class="tok-num">1</span>;
-}</code></pre>
-              <pre class="ide-code snippet-pane" data-snippet-pane="python"><code><span class="tok-kw">def</span> <span class="tok-fn">summarize_attendance</span>(records):
-  present = <span class="tok-fn">sum</span>(<span class="tok-num">1</span> <span class="tok-kw">for</span> r <span class="tok-kw">in</span> records <span class="tok-kw">if</span> r[<span class="tok-str">"status"</span>] == <span class="tok-str">"P"</span>)
-  total = <span class="tok-fn">len</span>(records)
-  pct = (present / total * <span class="tok-num">100</span>) <span class="tok-kw">if</span> total <span class="tok-kw">else</span> <span class="tok-num">0.0</span>
-  <span class="tok-kw">return</span> {<span class="tok-str">"present"</span>: present, <span class="tok-str">"rate"</span>: <span class="tok-fn">round</span>(pct, <span class="tok-num">2</span>)}</code></pre>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -440,16 +326,16 @@
       <div class="container">
         <div class="glass-card contact-glass reveal-up">
           <div class="card-shine"></div>
-          <span class="section-tag">04 &mdash; CONTACT</span>
+          <span class="section-tag">Connect</span>
           <h2>Let's Build Together</h2>
           <p class="muted contact-desc">
-            Open to internships, student collaborations, and entry-level software engineering opportunities.
+            Open to internships, student collaborations, and entry-level software opportunities.
           </p>
 
           <div class="contact-actions">
-            <a href="https://www.linkedin.com/in/anirudh-anil-052566332/" target="_blank" rel="noreferrer" class="glow-btn btn-lg magnetic-btn">LinkedIn &nearr;</a>
-            <a href="https://github.com/anirudhanil19" target="_blank" rel="noreferrer" class="glass-pill-btn btn-lg magnetic-btn">GitHub &nearr;</a>
-            <button type="button" id="openResumeContact" class="glass-pill-btn btn-lg magnetic-btn">Resume</button>
+            <a href="https://www.linkedin.com/in/anirudh-anil-052566332/" target="_blank" rel="noreferrer" class="glow-btn btn-lg">LinkedIn ↗</a>
+            <a href="https://github.com/anirudhanil19" target="_blank" rel="noreferrer" class="glass-pill-btn btn-lg">GitHub ↗</a>
+            <button type="button" id="openResumeContact" class="glass-pill-btn btn-lg">Resume</button>
           </div>
         </div>
       </div>
@@ -475,13 +361,13 @@
 
         <div class="minimal-preview-actions">
           <a href="resume1.pdf" download="Anirudh_Anil_Resume.pdf" class="minimal-action-btn minimal-action-primary">
-            Download &darr;
+            Download ↓
           </a>
           <a href="resume1.pdf" target="_blank" rel="noreferrer" class="minimal-action-btn">
-            Open &nearr;
+            Open ↗
           </a>
           <button type="button" id="closeResumeModal" class="minimal-close-btn" aria-label="Close resume preview" title="Close">
-            &times;
+            ✕
           </button>
         </div>
       </div>
@@ -515,7 +401,7 @@
     </div>
   </div>
 
-  <!-- ================= 1.5-SECOND CYBER REDIRECT SPLASH ================= -->
+  <!-- ================= 3-SECOND SVG REDIRECT SPLASH ================= -->
   <div class="gh-splash" id="githubSplash" aria-hidden="true">
     <div class="gh-splash-inner">
       <img src="anirudh-code-matrix-fixed.svg" alt="Anirudh Anil Matrix" class="gh-splash-svg" id="ghSplashImg" />
@@ -529,4 +415,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-

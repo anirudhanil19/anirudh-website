@@ -19,8 +19,8 @@ if (window.matchMedia("(pointer: fine)").matches) {
     targetY = (e.clientY / window.innerHeight - 0.5) * 2;
     cursorTargetX = e.clientX;
     cursorTargetY = e.clientY;
-    if (cursorOrb) cursorOrb.style.opacity = "0.35";
-    if (cursorOrbTrail) cursorOrbTrail.style.opacity = "0.25";
+    if (cursorOrb) cursorOrb.style.opacity = "0.55";
+    if (cursorOrbTrail) cursorOrbTrail.style.opacity = "0.4";
   }, { passive: true });
 
   document.addEventListener("pointerleave", () => {
@@ -81,43 +81,28 @@ if (window.matchMedia("(pointer: fine)").matches) {
   });
 }
 
-// ================= HERO SLOGAN + CYBERPUNK GLITCH SWAP =================
-const heroSlogans = [
-  { top: "Code, Data &", bottom: "Liquid Interfaces.", mood: "radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.055), transparent 60%)" },
-  { top: "Python & Java", bottom: "for real-world apps.", mood: "radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.05), transparent 60%)" },
-  { top: "Full-Stack Web", bottom: "built to feel fast.", mood: "radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.055), transparent 60%)" },
-  { top: "Data Science", bottom: "meets clean UI.", mood: "radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.05), transparent 60%)" },
-  { top: "From raw data", bottom: "to live web apps.", mood: "radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.055), transparent 60%)" },
-  { top: "Java OOP,", bottom: "Web & Supabase.", mood: "radial-gradient(circle at 50% 42%, rgba(139, 92, 246, 0.055), transparent 60%)" },
-  { top: "Solving problems", bottom: "with clean logic.", mood: "radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.05), transparent 60%)" },
-  { top: "Built in Kerala,", bottom: "deployed to Vercel.", mood: "radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.05), transparent 60%)" },
-  { top: "Interfaces that", bottom: "move with intent.", mood: "radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.055), transparent 60%)" },
-  { top: "Algorithms, APIs", bottom: "& pixel craft.", mood: "radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.055), transparent 60%)" },
-  { top: "3rd-Year CSE,", bottom: "shipping real tools.", mood: "radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.055), transparent 60%)" },
-  { top: "Data-driven", bottom: "by design.", mood: "radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.05), transparent 60%)" },
+// ================= HERO ROLE GLITCH TRANSITION =================
+const roles = [
+  "Crafting fluid web experiences.",
+  "Turning CS theory into real software.",
+  "Designing clean, responsive interfaces.",
+  "Computer Science Student",
+  "Engineering with Java & OOP principles.",
+  "Building full-stack apps with Supabase.",
+  "Exploring Computer Architecture & Logic.",
+  "Shipping zero-framework Vanilla JS apps.",
+  "Bridging Digital Design & modern code.",
+  "Solving problems with clean algorithms.",
 ];
 
 let roleIdx = 0;
-const heroSloganTop = document.getElementById("heroSloganTop");
 const heroRole = document.getElementById("heroRole");
-const heroMoodBg = document.getElementById("heroMoodBg");
 const glitchChars = "!<>-_\\/[]{}—=+*^?#";
 
-function glitchToText(newTop, newBottom, moodCss) {
-  if (heroSloganTop) {
-    heroSloganTop.style.opacity = "0";
-    setTimeout(() => {
-      heroSloganTop.textContent = newTop;
-      heroSloganTop.style.opacity = "1";
-    }, 180);
-  }
-  if (heroMoodBg && moodCss) {
-    heroMoodBg.style.background = moodCss;
-  }
-
-  heroRole.setAttribute("data-text", newBottom);
+function glitchToText(newText) {
+  heroRole.setAttribute("data-text", newText);
   heroRole.classList.remove("glitch-active");
-  void heroRole.offsetWidth;
+  void heroRole.offsetWidth; // restart CSS glitch keyframes
   heroRole.classList.add("glitch-active");
 
   let frame = 0;
@@ -125,14 +110,14 @@ function glitchToText(newTop, newBottom, moodCss) {
   const scrambleTimer = setInterval(() => {
     frame += 1;
     const progress = frame / totalFrames;
-    const lockedCount = Math.floor(progress * newBottom.length);
+    const lockedCount = Math.floor(progress * newText.length);
 
     let output = "";
-    for (let i = 0; i < newBottom.length; i += 1) {
-      if (newBottom[i] === " ") {
+    for (let i = 0; i < newText.length; i += 1) {
+      if (newText[i] === " ") {
         output += " ";
       } else if (i < lockedCount) {
-        output += newBottom[i];
+        output += newText[i];
       } else {
         output += glitchChars[Math.floor(Math.random() * glitchChars.length)];
       }
@@ -143,47 +128,23 @@ function glitchToText(newTop, newBottom, moodCss) {
 
     if (frame >= totalFrames) {
       clearInterval(scrambleTimer);
-      heroRole.textContent = newBottom;
-      heroRole.setAttribute("data-text", newBottom);
+      heroRole.textContent = newText;
+      heroRole.setAttribute("data-text", newText);
       setTimeout(() => heroRole.classList.remove("glitch-active"), 180);
     }
   }, 28);
 }
 
 setInterval(() => {
-  roleIdx = (roleIdx + 1) % heroSlogans.length;
-  const item = heroSlogans[roleIdx];
-  glitchToText(item.top, item.bottom, item.mood);
-}, 4200);
+  roleIdx = (roleIdx + 1) % roles.length;
+  glitchToText(roles[roleIdx]);
+}, 4000);
 
-// ================= NAVBAR SCROLL STATE, PROGRESS BAR & SLIDING PILL =================
+// ================= NAVBAR SCROLL STATE =================
 const navbar = document.getElementById("navbar");
-const scrollProgress = document.getElementById("scrollProgress");
-const navLinksWrap = document.getElementById("navLinks");
-const navPill = document.getElementById("navPillIndicator");
-
 window.addEventListener("scroll", () => {
-  const y = window.scrollY;
-  navbar.classList.toggle("scrolled", y > 24);
-  if (scrollProgress) {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
-    scrollProgress.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
-  }
-}, { passive: true });
-
-if (navLinksWrap && navPill) {
-  navLinksWrap.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("pointerenter", () => {
-      navPill.style.opacity = "1";
-      navPill.style.width = `${link.offsetWidth}px`;
-      navPill.style.transform = `translateX(${link.offsetLeft}px)`;
-    });
-  });
-  navLinksWrap.addEventListener("pointerleave", () => {
-    navPill.style.opacity = "0";
-  });
-}
+  navbar.classList.toggle("scrolled", window.scrollY > 24);
+});
 
 // ================= LIGHT / DARK THEME TOGGLE =================
 const themeToggle = document.getElementById("themeToggle");
@@ -199,6 +160,23 @@ themeToggle.addEventListener("click", () => {
   root.setAttribute("data-theme", next);
   localStorage.setItem("liquid-glass-theme", next);
   themeToggle.textContent = next === "dark" ? "Light" : "Dark";
+});
+
+// ================= PROJECT CATEGORY FILTER =================
+const filterButtons = document.querySelectorAll(".filter-pill");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const filter = btn.getAttribute("data-filter");
+    projectCards.forEach((card) => {
+      const matches = filter === "all" || card.getAttribute("data-category") === filter;
+      card.classList.toggle("is-hidden", !matches);
+    });
+  });
 });
 
 // ================= RESUME MODAL (MAC GENIE + JELLY EFFECT) =================
@@ -498,30 +476,7 @@ if (githubSplash && ghCountdown) {
   });
 }
 
-// ================= INTERACTIVE IDE TABS, CODE SNIPPETS & ATTENDFLOW SWITCHER =================
-document.querySelectorAll(".ide-tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const target = tab.getAttribute("data-ide-tab");
-    document.querySelectorAll(".ide-tab").forEach((t) => t.classList.remove("active"));
-    document.querySelectorAll(".ide-pane").forEach((p) => p.classList.remove("active"));
-    tab.classList.add("active");
-    const pane = document.querySelector(`[data-ide-pane="${target}"]`);
-    if (pane) pane.classList.add("active");
-  });
-});
-
-document.querySelectorAll(".snippet-tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const target = tab.getAttribute("data-snippet");
-    document.querySelectorAll(".snippet-tab").forEach((t) => t.classList.remove("active"));
-    document.querySelectorAll(".snippet-pane").forEach((p) => p.classList.remove("active"));
-    tab.classList.add("active");
-    const pane = document.querySelector(`[data-snippet-pane="${target}"]`);
-    if (pane) pane.classList.add("active");
-  });
-});
-
-// AttendFlow Dashboard <-> Sign In preview switcher
+// ================= ATTENDFLOW SIGN IN / DASHBOARD SWITCHER =================
 const afUrl = document.getElementById("attendflowUrl");
 const afDashShot = document.getElementById("afDashShot");
 const afIndexShot = document.getElementById("afIndexShot");
@@ -543,74 +498,6 @@ document.querySelectorAll("[data-af-view]").forEach((btn) => {
     }
   });
 });
-
-// ================= TYPEWRITER BIO & COUNT-UP METRICS =================
-const typewriterEl = document.getElementById("typewriterLine");
-if (typewriterEl) {
-  const fullText = typewriterEl.getAttribute("data-text") || "";
-  let charIdx = 0;
-  let startedTypewriter = false;
-
-  const typeObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && !startedTypewriter) {
-          startedTypewriter = true;
-          const timer = setInterval(() => {
-            charIdx += 1;
-            typewriterEl.textContent = fullText.slice(0, charIdx);
-            if (charIdx >= fullText.length) clearInterval(timer);
-          }, 26);
-          typeObserver.unobserve(typewriterEl);
-        }
-      });
-    },
-    { threshold: 0.3 }
-  );
-  typeObserver.observe(typewriterEl);
-}
-
-const metricNums = document.querySelectorAll(".metric-num");
-if (metricNums.length) {
-  const countObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const targetVal = parseInt(el.getAttribute("data-count"), 10) || 0;
-        const suffix = el.getAttribute("data-suffix") || "";
-        const duration = 900;
-        const start = performance.now();
-
-        function tick(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = `${Math.round(targetVal * eased)}${suffix}`;
-          if (progress < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-        countObserver.unobserve(el);
-      });
-    },
-    { threshold: 0.4 }
-  );
-  metricNums.forEach((m) => countObserver.observe(m));
-}
-
-// ================= SUBTLE MAGNETIC BUTTONS =================
-if (window.matchMedia("(pointer: fine)").matches) {
-  document.querySelectorAll(".magnetic-btn").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = (e.clientX - rect.left - rect.width / 2) * 0.18;
-      const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-      btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    });
-    btn.addEventListener("pointerleave", () => {
-      btn.style.transform = "";
-    });
-  });
-}
 
 // ================= IN-APP LIVE PROJECT PREVIEW MODAL =================
 const appPreviewModal = document.getElementById("appPreviewModal");
@@ -652,4 +539,3 @@ if (appPreviewModal) {
 
 // ================= FOOTER YEAR =================
 document.getElementById("year").textContent = new Date().getFullYear();
-
