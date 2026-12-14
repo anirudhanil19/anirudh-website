@@ -81,28 +81,36 @@ if (window.matchMedia("(pointer: fine)").matches) {
   });
 }
 
-// ================= HERO ROLE GLITCH TRANSITION =================
-const roles = [
-  "Crafting fluid web experiences.",
-  "Turning CS theory into real software.",
-  "Designing clean, responsive interfaces.",
-  "Computer Science Student",
-  "Engineering with Java & OOP principles.",
-  "Building full-stack apps with Supabase.",
-  "Exploring Computer Architecture & Logic.",
-  "Shipping zero-framework Vanilla JS apps.",
-  "Bridging Digital Design & modern code.",
-  "Solving problems with clean algorithms.",
+// ================= HERO EDITORIAL SLOGAN + CYBERPUNK GLITCH SWAP =================
+const heroSlogans = [
+  { top: "Build with intent.", bottom: "Ship with clarity.", mood: "radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.16), transparent 65%)" },
+  { top: "Clean interfaces,", bottom: "dependable logic.", mood: "radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.14), transparent 65%)" },
+  { top: "From architecture", bottom: "to live deployment.", mood: "radial-gradient(circle at 50% 42%, rgba(168, 85, 247, 0.16), transparent 65%)" },
+  { top: "Code that scales,", bottom: "design that breathes.", mood: "radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.14), transparent 65%)" },
+  { top: "Engineering systems,", bottom: "crafted line by line.", mood: "radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.15), transparent 65%)" },
 ];
 
 let roleIdx = 0;
+const heroSloganTop = document.getElementById("heroSloganTop");
 const heroRole = document.getElementById("heroRole");
+const heroMoodBg = document.getElementById("heroMoodBg");
 const glitchChars = "!<>-_\\/[]{}—=+*^?#";
 
-function glitchToText(newText) {
-  heroRole.setAttribute("data-text", newText);
+function glitchToText(newTop, newBottom, moodCss) {
+  if (heroSloganTop) {
+    heroSloganTop.style.opacity = "0";
+    setTimeout(() => {
+      heroSloganTop.textContent = newTop;
+      heroSloganTop.style.opacity = "1";
+    }, 180);
+  }
+  if (heroMoodBg && moodCss) {
+    heroMoodBg.style.background = moodCss;
+  }
+
+  heroRole.setAttribute("data-text", newBottom);
   heroRole.classList.remove("glitch-active");
-  void heroRole.offsetWidth; // restart CSS glitch keyframes
+  void heroRole.offsetWidth;
   heroRole.classList.add("glitch-active");
 
   let frame = 0;
@@ -110,14 +118,14 @@ function glitchToText(newText) {
   const scrambleTimer = setInterval(() => {
     frame += 1;
     const progress = frame / totalFrames;
-    const lockedCount = Math.floor(progress * newText.length);
+    const lockedCount = Math.floor(progress * newBottom.length);
 
     let output = "";
-    for (let i = 0; i < newText.length; i += 1) {
-      if (newText[i] === " ") {
+    for (let i = 0; i < newBottom.length; i += 1) {
+      if (newBottom[i] === " ") {
         output += " ";
       } else if (i < lockedCount) {
-        output += newText[i];
+        output += newBottom[i];
       } else {
         output += glitchChars[Math.floor(Math.random() * glitchChars.length)];
       }
@@ -128,17 +136,18 @@ function glitchToText(newText) {
 
     if (frame >= totalFrames) {
       clearInterval(scrambleTimer);
-      heroRole.textContent = newText;
-      heroRole.setAttribute("data-text", newText);
+      heroRole.textContent = newBottom;
+      heroRole.setAttribute("data-text", newBottom);
       setTimeout(() => heroRole.classList.remove("glitch-active"), 180);
     }
   }, 28);
 }
 
 setInterval(() => {
-  roleIdx = (roleIdx + 1) % roles.length;
-  glitchToText(roles[roleIdx]);
-}, 4000);
+  roleIdx = (roleIdx + 1) % heroSlogans.length;
+  const item = heroSlogans[roleIdx];
+  glitchToText(item.top, item.bottom, item.mood);
+}, 4200);
 
 // ================= NAVBAR SCROLL STATE =================
 const navbar = document.getElementById("navbar");
