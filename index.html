@@ -312,32 +312,29 @@
     </div>
   </footer>
 
-  <!-- ================= MACOS PREVIEW RESUME MODAL ================= -->
+  <!-- ================= MINIMAL RESUME PREVIEW MODAL ================= -->
   <div class="modal-backdrop" id="resumeModal" aria-hidden="true">
-    <div class="glass-card modal-panel mac-preview" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="mac-titlebar">
-        <div class="mac-lights">
-          <button type="button" id="closeResumeModal" class="mac-dot mac-close" aria-label="Close resume preview" title="Close"></button>
-          <span class="mac-dot mac-min" aria-hidden="true"></span>
-          <span class="mac-dot mac-zoom" aria-hidden="true"></span>
+    <div class="glass-card modal-panel minimal-preview" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="minimal-preview-bar">
+        <div class="minimal-preview-title">
+          <span class="minimal-dot" aria-hidden="true"></span>
+          <span id="modalTitle">Resume</span>
         </div>
 
-        <div class="mac-doc-meta">
-          <span class="mac-doc-title" id="modalTitle">Anirudh_Anil_Resume.pdf</span>
-          <span class="mac-doc-page">Page 1 of 1</span>
-        </div>
-
-        <div class="mac-toolbar-actions">
-          <a href="resume1.pdf" download="Anirudh_Anil_Resume.pdf" class="mac-tool-btn mac-tool-primary">
+        <div class="minimal-preview-actions">
+          <a href="resume1.pdf" download="Anirudh_Anil_Resume.pdf" class="minimal-action-btn minimal-action-primary">
             Download ↓
           </a>
-          <a href="resume1.pdf" target="_blank" rel="noreferrer" class="mac-tool-btn">
+          <a href="resume1.pdf" target="_blank" rel="noreferrer" class="minimal-action-btn">
             Open ↗
           </a>
+          <button type="button" id="closeResumeModal" class="minimal-close-btn" aria-label="Close resume preview" title="Close">
+            ✕
+          </button>
         </div>
       </div>
 
-      <div class="resume-preview-wrap mac-canvas">
+      <div class="resume-preview-wrap minimal-canvas">
         <img src="assets/resume1.png" alt="Resume of Anirudh Anil" class="resume-preview-img" />
       </div>
     </div>

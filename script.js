@@ -19,8 +19,8 @@ if (window.matchMedia("(pointer: fine)").matches) {
     targetY = (e.clientY / window.innerHeight - 0.5) * 2;
     cursorTargetX = e.clientX;
     cursorTargetY = e.clientY;
-    if (cursorOrb) cursorOrb.style.opacity = "0.95";
-    if (cursorOrbTrail) cursorOrbTrail.style.opacity = "0.85";
+    if (cursorOrb) cursorOrb.style.opacity = "0.55";
+    if (cursorOrbTrail) cursorOrbTrail.style.opacity = "0.4";
   }, { passive: true });
 
   document.addEventListener("pointerleave", () => {
@@ -29,38 +29,27 @@ if (window.matchMedia("(pointer: fine)").matches) {
   });
 
   function animateBackground() {
-    currentX += (targetX - currentX) * 0.065;
-    currentY += (targetY - currentY) * 0.065;
+    currentX += (targetX - currentX) * 0.16;
+    currentY += (targetY - currentY) * 0.16;
 
-    // GPU-accelerated parallax across all 3 aurora orbs
+    // Fast, subtle GPU-accelerated parallax across all 3 aurora orbs
     orbs.forEach((orb, idx) => {
-      const depth = idx === 0 ? 110 : idx === 1 ? -130 : 85;
-      const scrollShift = (window.scrollY || 0) * (idx === 1 ? -0.05 : 0.04);
-      orb.style.translate = `${(currentX * depth).toFixed(1)}px ${(currentY * depth + scrollShift).toFixed(1)}px`;
+      const depth = idx === 0 ? 28 : idx === 1 ? -32 : 22;
+      orb.style.translate = `${(currentX * depth).toFixed(1)}px ${(currentY * depth).toFixed(1)}px`;
     });
 
-    // Primary liquid orb: stretches dynamically along cursor velocity
+    // Primary liquid orb: fast & subtle cursor glow
     if (cursorOrb) {
-      const vx = cursorTargetX - cursorCurrentX;
-      const vy = cursorTargetY - cursorCurrentY;
-      cursorCurrentX += vx * 0.11;
-      cursorCurrentY += vy * 0.11;
-
-      const speed = Math.min(Math.hypot(vx, vy), 140);
-      const stretch = 1 + speed * 0.0028;
-      const squash = 1 / Math.sqrt(stretch);
-      const moveAngle = Math.atan2(vy, vx) * (180 / Math.PI);
-
-      cursorOrb.style.transform =
-        `translate3d(${(cursorCurrentX - 260).toFixed(1)}px, ${(cursorCurrentY - 260).toFixed(1)}px, 0) ` +
-        `rotate(${moveAngle.toFixed(1)}deg) scale(${stretch.toFixed(3)}, ${squash.toFixed(3)})`;
+      cursorCurrentX += (cursorTargetX - cursorCurrentX) * 0.24;
+      cursorCurrentY += (cursorTargetY - cursorCurrentY) * 0.24;
+      cursorOrb.style.transform = `translate3d(${(cursorCurrentX - 210).toFixed(1)}px, ${(cursorCurrentY - 210).toFixed(1)}px, 0)`;
     }
 
-    // Secondary lagging pink-violet liquid wake
+    // Secondary subtle trailing droplet
     if (cursorOrbTrail) {
-      trailX += (cursorCurrentX - trailX) * 0.055;
-      trailY += (cursorCurrentY - trailY) * 0.055;
-      cursorOrbTrail.style.transform = `translate3d(${(trailX - 230).toFixed(1)}px, ${(trailY - 230).toFixed(1)}px, 0)`;
+      trailX += (cursorCurrentX - trailX) * 0.16;
+      trailY += (cursorCurrentY - trailY) * 0.16;
+      cursorOrbTrail.style.transform = `translate3d(${(trailX - 180).toFixed(1)}px, ${(trailY - 180).toFixed(1)}px, 0)`;
     }
 
     requestAnimationFrame(animateBackground);
