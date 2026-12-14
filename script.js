@@ -146,14 +146,20 @@ const scrollProgress = document.getElementById("scrollProgress");
 const navLinksWrap = document.getElementById("navLinks");
 const navPill = document.getElementById("navPillIndicator");
 
+let scrollTicking = false;
 window.addEventListener("scroll", () => {
-  const y = window.scrollY;
-  navbar.classList.toggle("scrolled", y > 24);
-  if (scrollProgress) {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
-    scrollProgress.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
-  }
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    navbar.classList.toggle("scrolled", y > 24);
+    if (scrollProgress) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
+      scrollProgress.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
+    }
+    scrollTicking = false;
+  });
 }, { passive: true });
 
 if (navLinksWrap && navPill) {
@@ -205,23 +211,6 @@ themeToggle.addEventListener("click", () => {
   root.setAttribute("data-theme", next);
   localStorage.setItem("liquid-glass-theme", next);
   themeToggle.textContent = next === "dark" ? "Light" : "Dark";
-});
-
-// ================= PROJECT CATEGORY FILTER =================
-const filterButtons = document.querySelectorAll(".filter-pill");
-const projectCards = document.querySelectorAll(".project-card");
-
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const filter = btn.getAttribute("data-filter");
-    projectCards.forEach((card) => {
-      const matches = filter === "all" || card.getAttribute("data-category") === filter;
-      card.classList.toggle("is-hidden", !matches);
-    });
-  });
 });
 
 // ================= RESUME MODAL (MAC GENIE + JELLY EFFECT) =================
