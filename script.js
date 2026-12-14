@@ -162,23 +162,6 @@ themeToggle.addEventListener("click", () => {
   themeToggle.textContent = next === "dark" ? "Light" : "Dark";
 });
 
-// ================= PROJECT CATEGORY FILTER =================
-const filterButtons = document.querySelectorAll(".filter-pill");
-const projectCards = document.querySelectorAll(".project-card");
-
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const filter = btn.getAttribute("data-filter");
-    projectCards.forEach((card) => {
-      const matches = filter === "all" || card.getAttribute("data-category") === filter;
-      card.classList.toggle("is-hidden", !matches);
-    });
-  });
-});
-
 // ================= RESUME MODAL (MAC GENIE + JELLY EFFECT) =================
 const resumeModal = document.getElementById("resumeModal");
 const modalPanel = resumeModal ? resumeModal.querySelector(".modal-panel") : null;
