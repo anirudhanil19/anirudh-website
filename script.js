@@ -505,11 +505,11 @@ document.querySelectorAll("[data-af-view]").forEach((btn) => {
     if (view === "dashboard") {
       if (afDashShot) afDashShot.classList.add("active-shot");
       if (afIndexShot) afIndexShot.classList.remove("active-shot");
-      if (afUrl) afUrl.textContent = "attendflow-iota.vercel.app/dashboard";
+      if (afUrl) afUrl.textContent = "absoulute-attendflow.vercel.app/dashboard";
     } else {
       if (afDashShot) afDashShot.classList.remove("active-shot");
       if (afIndexShot) afIndexShot.classList.add("active-shot");
-      if (afUrl) afUrl.textContent = "attendflow-iota.vercel.app/";
+      if (afUrl) afUrl.textContent = "absoulute-attendflow.vercel.app/";
     }
   });
 });
