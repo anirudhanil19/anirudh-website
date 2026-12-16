@@ -35,7 +35,9 @@
 }
 
 /* ================= RESET & BASE ================= */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -47,14 +49,22 @@ html {
   scrollbar-color: rgba(139, 92, 246, 0.55) transparent;
 }
 
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, rgba(139, 92, 246, 0.55), rgba(34, 211, 238, 0.55));
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
   border: 1.5px solid transparent;
@@ -71,7 +81,10 @@ body {
   transition: background-color 0.4s ease, color 0.3s ease;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 :focus-visible {
   outline: 2px solid var(--accent-2);
@@ -189,16 +202,33 @@ a { color: inherit; text-decoration: none; }
 }
 
 @keyframes liquidFloat1 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(6vw, 8vh, 0) scale(1.1); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(6vw, 8vh, 0) scale(1.1);
+  }
 }
+
 @keyframes liquidFloat2 {
-  0% { transform: translate3d(0, 0, 0) scale(1.04); }
-  100% { transform: translate3d(-8vw, -6vh, 0) scale(0.96); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(-8vw, -6vh, 0) scale(0.96);
+  }
 }
+
 @keyframes liquidFloat3 {
-  0% { transform: translate3d(0, 0, 0) scale(0.96); }
-  100% { transform: translate3d(-5vw, -9vh, 0) scale(1.12); }
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+
+  100% {
+    transform: translate3d(-5vw, -9vh, 0) scale(1.12);
+  }
 }
 
 /* ================= FLOATING LIQUID GLASS NAVBAR ================= */
@@ -439,8 +469,17 @@ section .glass-pill-btn {
 }
 
 @keyframes pulseGlow {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.65; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: 0.65;
+  }
 }
 
 .hero-title {
@@ -466,8 +505,15 @@ section .glass-pill-btn {
 }
 
 @keyframes shimmerText {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .hero-dynamic {
@@ -500,28 +546,89 @@ section .glass-pill-btn {
 }
 
 @keyframes glitchJitter {
-  0% { transform: translate(0); text-shadow: -3px 0 #00e5ff, 3px 0 #ff1f8f; }
-  20% { transform: translate(-3px, 1px) skewX(-4deg); text-shadow: 3px 0 #b829ff, -3px 0 #00e5ff; }
-  40% { transform: translate(3px, -1px) skewX(3deg); text-shadow: -3px 0 #ff1f8f, 3px 0 #b829ff; }
-  60% { transform: translate(-2px, 1px); text-shadow: 3px 0 #00e5ff, -3px 0 #ff1f8f; }
-  80% { transform: translate(2px, -1px) skewX(-2deg); text-shadow: -3px 0 #b829ff, 3px 0 #00e5ff; }
-  100% { transform: translate(0); text-shadow: none; }
+  0% {
+    transform: translate(0);
+    text-shadow: -3px 0 #00e5ff, 3px 0 #ff1f8f;
+  }
+
+  20% {
+    transform: translate(-3px, 1px) skewX(-4deg);
+    text-shadow: 3px 0 #b829ff, -3px 0 #00e5ff;
+  }
+
+  40% {
+    transform: translate(3px, -1px) skewX(3deg);
+    text-shadow: -3px 0 #ff1f8f, 3px 0 #b829ff;
+  }
+
+  60% {
+    transform: translate(-2px, 1px);
+    text-shadow: 3px 0 #00e5ff, -3px 0 #ff1f8f;
+  }
+
+  80% {
+    transform: translate(2px, -1px) skewX(-2deg);
+    text-shadow: -3px 0 #b829ff, 3px 0 #00e5ff;
+  }
+
+  100% {
+    transform: translate(0);
+    text-shadow: none;
+  }
 }
 
 @keyframes glitchSliceTop {
-  0% { clip-path: inset(10% 0 65% 0); transform: translate(-4px, -1px); }
-  25% { clip-path: inset(40% 0 30% 0); transform: translate(5px, 1px); }
-  50% { clip-path: inset(15% 0 55% 0); transform: translate(-3px, 0); }
-  75% { clip-path: inset(55% 0 15% 0); transform: translate(4px, -1px); }
-  100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+  0% {
+    clip-path: inset(10% 0 65% 0);
+    transform: translate(-4px, -1px);
+  }
+
+  25% {
+    clip-path: inset(40% 0 30% 0);
+    transform: translate(5px, 1px);
+  }
+
+  50% {
+    clip-path: inset(15% 0 55% 0);
+    transform: translate(-3px, 0);
+  }
+
+  75% {
+    clip-path: inset(55% 0 15% 0);
+    transform: translate(4px, -1px);
+  }
+
+  100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0);
+  }
 }
 
 @keyframes glitchSliceBottom {
-  0% { clip-path: inset(60% 0 10% 0); transform: translate(4px, 1px); }
-  25% { clip-path: inset(20% 0 50% 0); transform: translate(-5px, -1px); }
-  50% { clip-path: inset(65% 0 5% 0); transform: translate(3px, 0); }
-  75% { clip-path: inset(30% 0 40% 0); transform: translate(-4px, 1px); }
-  100% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+  0% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(4px, 1px);
+  }
+
+  25% {
+    clip-path: inset(20% 0 50% 0);
+    transform: translate(-5px, -1px);
+  }
+
+  50% {
+    clip-path: inset(65% 0 5% 0);
+    transform: translate(3px, 0);
+  }
+
+  75% {
+    clip-path: inset(30% 0 40% 0);
+    transform: translate(-4px, 1px);
+  }
+
+  100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate(0);
+  }
 }
 
 .hero-actions {
@@ -999,7 +1106,9 @@ section .glass-pill-btn {
   font-weight: 600;
 }
 
-.project-links a:hover { color: var(--accent-2); }
+.project-links a:hover {
+  color: var(--accent-2);
+}
 
 .browser-frame {
   border-radius: 14px;
@@ -1100,7 +1209,9 @@ section .glass-pill-btn {
   transition: opacity 0.28s ease;
 }
 
-.launchable-viewport:hover .viewport-hover-pill { opacity: 1; }
+.launchable-viewport:hover .viewport-hover-pill {
+  opacity: 1;
+}
 
 .viewport-hover-pill span {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -1196,28 +1307,85 @@ section .glass-pill-btn {
 }
 
 @keyframes macGenieIn {
-  0% { opacity: 0.15; transform: translate3d(var(--genie-x), var(--genie-y), 0) scale(0.05, 0.03) skewX(12deg); border-radius: 999px; }
-  42% { opacity: 0.95; transform: translate3d(calc(var(--genie-x) * 0.25), calc(var(--genie-y) * 0.25), 0) scale(0.58, 1.14) skewX(-5deg); border-radius: 36px; }
-  72% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.045, 0.955) skewX(1.5deg); border-radius: 22px; }
-  88% { transform: translate3d(0, 0, 0) scale(0.985, 1.02) skewX(0deg); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg); border-radius: 22px; }
+  0% {
+    opacity: 0.15;
+    transform: translate3d(var(--genie-x), var(--genie-y), 0) scale(0.05, 0.03) skewX(12deg);
+    border-radius: 999px;
+  }
+
+  42% {
+    opacity: 0.95;
+    transform: translate3d(calc(var(--genie-x) * 0.25), calc(var(--genie-y) * 0.25), 0) scale(0.58, 1.14) skewX(-5deg);
+    border-radius: 36px;
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.045, 0.955) skewX(1.5deg);
+    border-radius: 22px;
+  }
+
+  88% {
+    transform: translate3d(0, 0, 0) scale(0.985, 1.02) skewX(0deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg);
+    border-radius: 22px;
+  }
 }
 
 @keyframes macGenieOut {
-  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg); border-radius: 22px; }
-  24% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.03, 0.96) skewX(-2deg); border-radius: 26px; }
-  65% { opacity: 0.85; transform: translate3d(calc(var(--genie-x) * 0.45), calc(var(--genie-y) * 0.45), 0) scale(0.42, 1.12) skewX(8deg); border-radius: 48px; }
-  100% { opacity: 0; transform: translate3d(var(--genie-x), var(--genie-y), 0) scale(0.04, 0.02) skewX(-12deg); border-radius: 999px; }
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg);
+    border-radius: 22px;
+  }
+
+  24% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.03, 0.96) skewX(-2deg);
+    border-radius: 26px;
+  }
+
+  65% {
+    opacity: 0.85;
+    transform: translate3d(calc(var(--genie-x) * 0.45), calc(var(--genie-y) * 0.45), 0) scale(0.42, 1.12) skewX(8deg);
+    border-radius: 48px;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--genie-x), var(--genie-y), 0) scale(0.04, 0.02) skewX(-12deg);
+    border-radius: 999px;
+  }
 }
 
-.jelly-pop { animation: btnJelly 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.jelly-pop {
+  animation: btnJelly 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 @keyframes btnJelly {
-  0% { transform: scale(1, 1); }
-  30% { transform: scale(1.14, 0.86); }
-  55% { transform: scale(0.92, 1.08); }
-  78% { transform: scale(1.04, 0.97); }
-  100% { transform: scale(1, 1); }
+  0% {
+    transform: scale(1, 1);
+  }
+
+  30% {
+    transform: scale(1.14, 0.86);
+  }
+
+  55% {
+    transform: scale(0.92, 1.08);
+  }
+
+  78% {
+    transform: scale(1.04, 0.97);
+  }
+
+  100% {
+    transform: scale(1, 1);
+  }
 }
 
 .minimal-preview {
@@ -1367,9 +1535,17 @@ section .glass-pill-btn {
   transform: translateY(0);
 }
 
-.delay-1 { transition-delay: 0.08s; }
-.delay-2 { transition-delay: 0.16s; }
-.delay-3 { transition-delay: 0.24s; }
+.delay-1 {
+  transition-delay: 0.08s;
+}
+
+.delay-2 {
+  transition-delay: 0.16s;
+}
+
+.delay-3 {
+  transition-delay: 0.24s;
+}
 
 /* ================= CYBER GLYPH REDIRECT SPLASH OVERLAY ================= */
 .gh-splash {
@@ -1413,8 +1589,14 @@ section .glass-pill-btn {
   animation: screenGlitchIn 0.36s steps(2, end);
 }
 
-.gh-splash.open::before { opacity: 1; animation: redScanFlicker 1.4s steps(3, end) infinite; }
-.gh-splash.open::after { animation: redBarGlitch 0.95s steps(2, end) infinite; }
+.gh-splash.open::before {
+  opacity: 1;
+  animation: redScanFlicker 1.4s steps(3, end) infinite;
+}
+
+.gh-splash.open::after {
+  animation: redBarGlitch 0.95s steps(2, end) infinite;
+}
 
 .gh-splash-inner {
   position: relative;
@@ -1435,7 +1617,11 @@ section .glass-pill-btn {
   animation: innerCyberGlitch 1.1s steps(2, end) infinite;
 }
 
-.gh-splash-svg { width: 100%; height: auto; display: block; }
+.gh-splash-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
 
 .gh-splash-status {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -1446,29 +1632,129 @@ section .glass-pill-btn {
 }
 
 @keyframes screenGlitchIn {
-  0% { transform: translate(-6px, 2px) skewX(-3deg); }
-  25% { transform: translate(6px, -2px) skewX(2deg); }
-  50% { transform: translate(-4px, 1px) skewX(-1.5deg); }
-  75% { transform: translate(3px, -1px); }
-  100% { transform: translate(0) skewX(0); }
+  0% {
+    transform: translate(-6px, 2px) skewX(-3deg);
+  }
+
+  25% {
+    transform: translate(6px, -2px) skewX(2deg);
+  }
+
+  50% {
+    transform: translate(-4px, 1px) skewX(-1.5deg);
+  }
+
+  75% {
+    transform: translate(3px, -1px);
+  }
+
+  100% {
+    transform: translate(0) skewX(0);
+  }
 }
-@keyframes redScanFlicker { 0%, 100% { opacity: 0.7; } 45% { opacity: 0.95; } 50% { opacity: 0.35; } 55% { opacity: 1; } }
-@keyframes redBarGlitch { 0%, 55%, 100% { opacity: 0; transform: translateY(0); } 60% { opacity: 0.9; transform: translateY(-14px); } 70% { opacity: 0.3; transform: translateY(18px); } 80% { opacity: 0.85; transform: translateY(-6px); } 90% { opacity: 0; } }
+
+@keyframes redScanFlicker {
+
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+
+  45% {
+    opacity: 0.95;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes redBarGlitch {
+
+  0%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  60% {
+    opacity: 0.9;
+    transform: translateY(-14px);
+  }
+
+  70% {
+    opacity: 0.3;
+    transform: translateY(18px);
+  }
+
+  80% {
+    opacity: 0.85;
+    transform: translateY(-6px);
+  }
+
+  90% {
+    opacity: 0;
+  }
+}
+
 @keyframes innerCyberGlitch {
-  0%, 62%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
-  66% { transform: translate(-6px, 1px) skewX(-2deg); clip-path: inset(6% 0 4% 0); }
-  72% { transform: translate(5px, -1px) skewX(1.5deg); clip-path: inset(0 0 8% 0); }
-  78% { transform: translate(-3px, 0); clip-path: inset(3% 0 0 0); }
-  84% { transform: translate(0); clip-path: inset(0 0 0 0); }
+
+  0%,
+  62%,
+  100% {
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
+
+  66% {
+    transform: translate(-6px, 1px) skewX(-2deg);
+    clip-path: inset(6% 0 4% 0);
+  }
+
+  72% {
+    transform: translate(5px, -1px) skewX(1.5deg);
+    clip-path: inset(0 0 8% 0);
+  }
+
+  78% {
+    transform: translate(-3px, 0);
+    clip-path: inset(3% 0 0 0);
+  }
+
+  84% {
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+  }
 }
 
-.gh-splash.is-linkedin::before { background: repeating-linear-gradient(0deg, rgba(0, 212, 255, 0.05) 0px, rgba(0, 212, 255, 0.05) 1px, transparent 1px, transparent 4px); }
-.gh-splash.is-linkedin::after { background: linear-gradient(180deg, transparent 14%, rgba(0, 212, 255, 0.14) 15%, transparent 17%, transparent 52%, rgba(10, 102, 194, 0.2) 53%, transparent 55%, transparent 82%, rgba(56, 189, 248, 0.14) 83%, transparent 85%); }
-.gh-splash.is-linkedin .gh-splash-status { color: #00d4ff; }
+.gh-splash.is-linkedin::before {
+  background: repeating-linear-gradient(0deg, rgba(0, 212, 255, 0.05) 0px, rgba(0, 212, 255, 0.05) 1px, transparent 1px, transparent 4px);
+}
 
-.gh-splash.is-github::before { background: repeating-linear-gradient(0deg, rgba(192, 132, 252, 0.05) 0px, rgba(192, 132, 252, 0.05) 1px, transparent 1px, transparent 4px); }
-.gh-splash.is-github::after { background: linear-gradient(180deg, transparent 14%, rgba(168, 85, 247, 0.14) 15%, transparent 17%, transparent 52%, rgba(147, 51, 234, 0.2) 53%, transparent 55%, transparent 82%, rgba(192, 132, 252, 0.14) 83%, transparent 85%); }
-.gh-splash.is-github .gh-splash-status { color: #c084fc; }
+.gh-splash.is-linkedin::after {
+  background: linear-gradient(180deg, transparent 14%, rgba(0, 212, 255, 0.14) 15%, transparent 17%, transparent 52%, rgba(10, 102, 194, 0.2) 53%, transparent 55%, transparent 82%, rgba(56, 189, 248, 0.14) 83%, transparent 85%);
+}
+
+.gh-splash.is-linkedin .gh-splash-status {
+  color: #00d4ff;
+}
+
+.gh-splash.is-github::before {
+  background: repeating-linear-gradient(0deg, rgba(192, 132, 252, 0.05) 0px, rgba(192, 132, 252, 0.05) 1px, transparent 1px, transparent 4px);
+}
+
+.gh-splash.is-github::after {
+  background: linear-gradient(180deg, transparent 14%, rgba(168, 85, 247, 0.14) 15%, transparent 17%, transparent 52%, rgba(147, 51, 234, 0.2) 53%, transparent 55%, transparent 82%, rgba(192, 132, 252, 0.14) 83%, transparent 85%);
+}
+
+.gh-splash.is-github .gh-splash-status {
+  color: #c084fc;
+}
 
 /* ================= RESPONSIVE & ACCESSIBILITY ================= */
 @media (max-width: 1120px) {
@@ -1493,6 +1779,7 @@ section .glass-pill-btn {
 }
 
 @media (max-width: 900px) {
+
   .about-editorial,
   .exp-ledger,
   .skills-index,
@@ -1541,7 +1828,10 @@ section .glass-pill-btn {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
