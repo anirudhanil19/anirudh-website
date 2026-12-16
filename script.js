@@ -83,15 +83,13 @@ if (window.matchMedia("(pointer: fine)").matches) {
 
 // ================= HERO ROLE GLITCH TRANSITION =================
 const roles = [
+  "Designing clean, responsive interfaces.",
   "Crafting fluid web experiences.",
   "Turning CS theory into real software.",
-  "Designing clean, responsive interfaces.",
-  "Computer Science Student",
   "Engineering with Java & OOP principles.",
   "Building full-stack apps with Supabase.",
-  "Exploring Computer Architecture & Logic.",
+  "Data Science meets clean UI.",
   "Shipping zero-framework Vanilla JS apps.",
-  "Bridging Digital Design & modern code.",
   "Solving problems with clean algorithms.",
 ];
 
@@ -190,10 +188,10 @@ if (window.matchMedia("(pointer: fine)").matches) {
   });
 }
 
-// ================= STAGGERED CHIP WAVE REVEAL =================
-document.querySelectorAll(".glass-card").forEach((card) => {
-  card.querySelectorAll(".glass-chip, .glass-chip-sm").forEach((chip, idx) => {
-    chip.style.transitionDelay = `${0.08 + idx * 0.04}s`;
+// ================= STAGGERED TAG WAVE REVEAL =================
+document.querySelectorAll(".reveal-up").forEach((block) => {
+  block.querySelectorAll(".skill-tag").forEach((tag, idx) => {
+    tag.style.transitionDelay = `${0.06 + idx * 0.035}s`;
   });
 });
 
